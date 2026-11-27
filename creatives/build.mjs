@@ -255,19 +255,14 @@ const FACEBOOK = {
      (x 274–1366, y 120–736). Unten rechts bleibt frei (Button). */
   'facebook-titelbild': { w: 1640, h: 856, html: () => `<style>
       body{width:1640px;height:856px;background:linear-gradient(180deg,${CI.waldTop} 0%,${CI.waldMitte} 55%,${CI.waldUnten} 100%)}
-      .links{position:absolute;left:300px;top:150px;width:520px}
+      .links{position:absolute;left:300px;top:50%;transform:translateY(-58%);width:520px}  /* vertikal mittig zum Kasten */
       .links img{height:178px;width:auto}
       .slogan{margin-top:30px;font-weight:700;font-size:66px;line-height:1.02}
-      .linie{width:92px;height:5px;background:${CI.silber};margin:26px 0 22px;border-radius:3px}
-      .sub{font-weight:500;font-size:29px;line-height:1.3;color:${CI.silberHell}}
-      .rechts-unten-frei{display:none}
     </style>
     ${waldhausKasten({ left: 790, top: 110, width: 600, fadeBottom: 62 })}
     <div class="links">
       <img src="${url(BILD.logoWeiss)}" alt="">
       <div class="slogan">Natürlich geht’s!</div>
-      <div class="linie"></div>
-      <div class="sub">Innovative, langlebige Mehrweglösungen für Europas Getränkebranche – seit fast 60 Jahren.</div>
     </div>` }
 };
 
