@@ -13,12 +13,12 @@ Vorschau des fertigen Profils: `profil-vorschau.jpg`
 |------|--------|
 | Kontotyp | Professionelles Konto → **Unternehmen** |
 | Profilbild | `instagram-profilbild.png` (weißes Logo auf Grün – fällt im Feed und im Story-Ring am besten auf). Alternative: `instagram-profilbild-weiss.png` |
-| Name (max. 30, durchsuchbar) | `Oberland MV | Jobs & Mehrweg` (28 Zeichen) |
+| Name (durchsuchbar) | `Oberland MV | Jobs & Mehrweg` (28 Zeichen – passt auch unter dem strengsten genannten Limit von 30) |
 | Benutzername (Vorschläge) | `@oberlandmv` · `@oberland.mv` · `@oberlandmv_karriere` |
-| Kategorie | Hersteller |
+| Kategorie | Im Kategorie-Feld „Hersteller“ suchen; wird das nicht angeboten, die nächstliegende Industrie-/Produktkategorie wählen (die deutschen Bezeichnungen konnte ich nicht verbindlich prüfen) |
 | Link | `https://saviold.github.io/Oberland/` – Titel: „Jetzt bewerben" |
 | Kontakt-Buttons | E-Mail `bewerbung@oberlandmv.de` · Telefon `+49 7564 303-43` · Adresse Oberriedstraße 7, 88410 Bad Wurzach |
-| Verknüpfung | Mit der Facebook-Seite verbinden (nötig, damit die Meta-Anzeigen auch auf Instagram laufen) |
+| Verknüpfung | Mit der Facebook-Seite verbinden – empfohlen, aber für die Anzeigen nicht zwingend: Instagram-Platzierungen laufen auch nur mit der Facebook-Seite. Mit Verknüpfung erscheinen die Anzeigen unter dem Instagram-Profil und Kommentare lassen sich als Unternehmen beantworten |
 
 **Bio** (133 Zeichen, max. 150):
 
@@ -26,8 +26,12 @@ Vorschau des fertigen Profils: `profil-vorschau.jpg`
 Natürlich geht’s! 🌲
 Führend im Mehrweg für Europas Getränkebranche
 📍 Bad Wurzach (Allgäu)
-👷 Wir suchen Verfahrensmechaniker (m/w/d) 👇
+👷 Jetzt bewerben – in 60 Sekunden 👇
 ```
+
+Bewusst ohne Stellenbezeichnung: Die vollständige Bezeichnung mit Fachrichtung
+passt nicht in die 150 Zeichen, und die Bio muss bei neuen Stellen nicht
+angepasst werden.
 
 ## 2 · Story-Highlights
 
