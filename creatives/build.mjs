@@ -1,7 +1,8 @@
 /* =====================================================================
    CREATIVE-GENERATOR · Oberland M & V GmbH
    ---------------------------------------------------------------------
-   Rendert alle Meta-Ads-Creatives und die Facebook-Bilder aus HTML/CSS –
+   Rendert alle Meta-Ads-Creatives, die Facebook-Bilder und das
+   Instagram-Set (Profilbild, Highlight-Cover, 6 Start-Posts) aus HTML/CSS –
    im CI der Karriereseite (Farbcodex Grün/Silber/Weiß/Schwarz, Maven Pro
    + Arial, Ecken 0/R/0/R).
 
@@ -13,7 +14,7 @@
    ===================================================================== */
 
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, unlinkSync, mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -49,7 +50,8 @@ const BILD = {
   siegel:    'bilder/web/dvp-siegel.png',                      // Ausschnitt aus Auszeichnung_DV
   logoWeiss: 'bilder/oberlandmv-logo-weiss.svg',               // Original von oberlandmv.com
   logoFarbe: 'bilder/oberlandmv-logo-farbig.png',              // Original (Grün + Silber), 2000 × 2000 mit Weißraum
-  logoFarbeEng: 'bilder/web/logo-farbig.png'                   // dasselbe Logo, nur Weißraum beschnitten
+  logoFarbeEng: 'bilder/web/logo-farbig.png',                  // dasselbe Logo, nur Weißraum beschnitten
+  auszeichnung: 'bilder/Auszeichnung_DV-1793888068.jpg'        // 2637 × 1758
 };
 for (const [k, p] of Object.entries(BILD)) {
   if (!existsSync(join(ROOT, p))) { console.error(`Bild fehlt: ${p} (${k})`); process.exit(1); }
@@ -102,7 +104,7 @@ const FORMATE = {
 const MOTIVE = {
 
   /* 1 · STELLE – Berufsbild direkt ansprechen, Waldhaus-Kasten auf Grün */
-  stelle(f) {
+  stelle(f, o = {}) {
     const v = f.h > 1500;                       // 9:16
     const T = v ? 250 : 64;                     // oberer Rand
     const crateTop = v ? 745 : 505, crateW = v ? 1080 : 1000, crateL = v ? 0 : 40;
@@ -134,13 +136,13 @@ const MOTIVE = {
     </div>
     <div class="unten">
       <div class="chips"><span class="chip">30 Tage Urlaub</span><span class="chip">Sicherer Arbeitsplatz</span><span class="chip">Bad Wurzach</span></div>
-      <div class="cta">In 60 Sekunden bewerben ${PFEIL}</div>
+      <div class="cta">${o.cta || 'In 60 Sekunden bewerben'} ${PFEIL}</div>
       <div class="fein arial">Abgeschlossene Ausbildung vorausgesetzt · Ohne Lebenslauf bewerben</div>
     </div>`;
   },
 
   /* 2 · CHECK – Qualifizierer im Kampagnen-Look (Silber | Kasten | Grün) */
-  check(f) {
+  check(f, o = {}) {
     const v = f.h > 1500;
     const T = v ? 250 : 60;
     const bandTop = v ? 590 : 330, bandH = v ? 640 : 600;
@@ -171,12 +173,12 @@ const MOTIVE = {
         <li><span class="check">${CHECK}</span>Spritzguss, Robotik, IML und GID</li>
         <li><span class="check">${CHECK}</span>Bereit für 3-Schicht</li>
       </ul>
-      <div class="zeile"><b>Dann sollten wir reden.</b><span class="cta">Jetzt bewerben ${PFEIL}</span></div>
+      <div class="zeile"><b>Dann sollten wir reden.</b><span class="cta">${o.cta || 'Jetzt bewerben'} ${PFEIL}</span></div>
     </div>`;
   },
 
   /* 3 · ARBEITGEBER – Benefit voran, Produktbild + Auszeichnung, weiß mit farbigem Logo */
-  arbeitgeber(f) {
+  arbeitgeber(f, o = {}) {
     const v = f.h > 1500;
     const T = v ? 240 : 56;
     const imgTop = v ? 650 : 452;
@@ -221,7 +223,7 @@ const MOTIVE = {
     <div class="bar">
       <div class="row">
         <div><b>Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile</b><small>Bad Wurzach</small></div>
-        <span class="cta">Jetzt bewerben ${PFEIL}</span>
+        <span class="cta">${o.cta || 'Jetzt bewerben'} ${PFEIL}</span>
       </div>
       <div class="claim">Oberland MV – Natürlich geht’s!</div>
     </div>`;
@@ -269,6 +271,110 @@ const FACEBOOK = {
     </div>` }
 };
 
+
+/* =====================================================================
+   INSTAGRAM – Profilbild, Story-Highlight-Cover, 6 Start-Posts
+   Posts 1080 × 1350 (4:5). Das Profilraster zeigt 3:4 – dabei fallen
+   links/rechts je ~34 px weg; alle Inhalte halten mindestens 56 px Rand.
+   Raster nach dem Posten (neuester Post oben links):
+       6 Stelle (Grün)   5 Check (Silber|Grün)   4 Arbeitgeber (Weiß)
+       3 Zahlen (Silber) 2 Auszeichnung (Weiß)   1 Hallo (Grün)
+   ===================================================================== */
+const ICON = {
+  jobs:     '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  benefits: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+  ueberuns: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  mehrweg:  '<path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2.5v3.7h-3.7"/><path d="M5.5 21.5v-3.7h3.7"/>'
+};
+const highlight = icon => `<style>
+    body{width:1080px;height:1920px;background:${CI.gruen}}
+    .ring{position:absolute;left:50%;top:50%;width:620px;height:620px;transform:translate(-50%,-50%);border-radius:50%;border:6px solid rgba(255,255,255,.35);display:grid;place-items:center}
+    .ring svg{width:330px;height:330px;stroke:#fff}
+  </style><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div>`;
+
+const P45 = FORMATE['4x5'];
+const INSTAGRAM = {
+  /* Profilbild – wie Facebook (Kreis-sicher); Grün sticht im Feed/Story-Ring besser heraus */
+  'instagram/instagram-profilbild':       { ...FACEBOOK['facebook-profilbild-gruen'] },
+  'instagram/instagram-profilbild-weiss': { ...FACEBOOK['facebook-profilbild'] },
+
+  'instagram/highlight-jobs':     { w: 1080, h: 1920, html: () => highlight(ICON.jobs) },
+  'instagram/highlight-benefits': { w: 1080, h: 1920, html: () => highlight(ICON.benefits) },
+  'instagram/highlight-ueber-uns':{ w: 1080, h: 1920, html: () => highlight(ICON.ueberuns) },
+  'instagram/highlight-mehrweg':  { w: 1080, h: 1920, html: () => highlight(ICON.mehrweg) },
+
+  /* POST 1 · Hallo – Vorstellung, Waldhaus-Kasten auf Grün */
+  'instagram/post-1-hallo': { w: 1080, h: 1350, html: () => `<style>
+      body{width:1080px;height:1350px;background:linear-gradient(180deg,${CI.waldTop} 0%,${CI.waldMitte} 55%,${CI.waldUnten} 100%)}
+      .logo{position:absolute;left:72px;top:68px;height:110px;width:auto}
+      .text{position:absolute;left:72px;right:72px;top:236px}
+      .eyebrow{display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:${CI.silberHell}}
+      .eyebrow i{width:14px;height:14px;border-radius:50%;background:${CI.silberHell};box-shadow:0 0 0 6px rgba(201,203,204,.25)}
+      h1{margin-top:18px;font-weight:800;font-size:76px;line-height:1.04}
+      .sub{margin-top:20px;font-size:31px;line-height:1.4;color:#e3ece6;max-width:900px}
+      .schleier{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(180deg,rgba(3,54,28,0) 0%,rgba(3,45,23,.94) 60%)}
+      .fuss{position:absolute;left:72px;right:72px;bottom:70px;display:flex;align-items:flex-end;justify-content:space-between}
+      .fuss b{font-weight:700;font-size:58px;line-height:1}
+      .fuss span{font-size:26px;color:${CI.silberHell}}
+    </style>
+    ${waldhausKasten({ left: 40, top: 560, width: 1000, fadeBottom: 66 })}
+    <div class="schleier"></div>
+    <img class="logo" src="${url(BILD.logoWeiss)}" alt="">
+    <div class="text">
+      <div class="eyebrow"><i></i>Hallo Instagram!</div>
+      <h1>Wir sind Oberland MV.</h1>
+      <div class="sub arial">Seit fast 60 Jahren entwickeln wir langlebige Mehrweglösungen für Europas Getränkebranche.</div>
+    </div>
+    <div class="fuss"><b>Natürlich geht’s!</b><span class="arial">Bad Wurzach</span></div>` },
+
+  /* POST 2 · Auszeichnung – weiß, Motiv Deutscher Verpackungspreis */
+  'instagram/post-2-auszeichnung': { w: 1080, h: 1350, html: () => `<style>
+      body{width:1080px;height:1350px;background:#fefefe;color:${CI.schwarz}}
+      .logo{position:absolute;left:66px;top:56px;height:120px;width:auto}
+      .text{position:absolute;left:66px;right:66px;top:226px}
+      .kicker{font-weight:800;font-size:25px;letter-spacing:.14em;text-transform:uppercase;color:${CI.silber}}
+      h1{margin-top:10px;font-weight:800;font-size:76px;line-height:1.03;color:${CI.gruen}}
+      .bild{position:absolute;left:66px;right:66px;top:410px;height:632px;border-radius:0 40px 0 40px;overflow:hidden;background:url('${url(BILD.auszeichnung)}') center/cover no-repeat;box-shadow:0 20px 50px rgba(13,55,31,.18)}
+      .bar{position:absolute;left:0;right:0;top:1102px;bottom:0;background:${CI.gruen};color:#fff;padding:42px 66px}
+      .bar b{display:block;font-weight:800;font-size:36px;line-height:1.15}
+      .bar span{display:block;margin-top:10px;font-size:26px;color:${CI.silberHell}}
+    </style>
+    <img class="logo" src="${url(BILD.logoFarbeEng)}" alt="">
+    <div class="text"><div class="kicker">Ausgezeichnet</div><h1>Preisgekrönt.</h1></div>
+    <div class="bild"></div>
+    <div class="bar"><b>Deutscher Verpackungspreis &amp; World Star Packaging Award</b><span class="arial">Unser Qualitätsanspruch – seit fast 60 Jahren.</span></div>` },
+
+  /* POST 3 · Zahlen & Fakten – Silber (zweite CI-Farbe) */
+  'instagram/post-3-zahlen': { w: 1080, h: 1350, html: () => `<style>
+      body{width:1080px;height:1350px;background:${CI.silber}}
+      .logo{position:absolute;left:66px;top:62px;height:104px;width:auto}
+      h1{position:absolute;left:66px;right:66px;top:214px;font-weight:800;font-size:74px;line-height:1.04}
+      .grid{position:absolute;left:66px;right:66px;top:400px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+      .k{background:#fff;border-radius:0 34px 0 34px;padding:38px 34px;height:330px;display:flex;flex-direction:column;justify-content:flex-end}
+      .k i{width:76px;height:76px;border-radius:50%;background:#e6efe9;display:grid;place-items:center;margin-bottom:auto}
+      .k i svg{width:38px;height:38px;stroke:${CI.gruen}}
+      .k b{font-weight:800;font-size:58px;line-height:1.02;color:${CI.gruen}}
+      .k span{margin-top:12px;font-size:27px;line-height:1.35;color:${CI.schwarz}}
+      .fuss{position:absolute;left:66px;right:66px;bottom:66px;display:flex;justify-content:space-between;align-items:flex-end}
+      .fuss b{font-weight:700;font-size:50px}
+      .fuss span{font-size:25px}
+    </style>
+    <img class="logo" src="${url(BILD.logoWeiss)}" alt="">
+    <h1>Das ist Oberland MV.</h1>
+    <div class="grid">
+      <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><b>Fast 60</b><span class="arial">Jahre Qualitätsanspruch</span></div>
+      <div class="k">${'<i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON.mehrweg + '</svg></i>'}<b>Führend</b><span class="arial">im Mehrweg für Europas Getränkebranche</span></div>
+      <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.2 17 22l-5-3-5 3 1.5-8.8"/></svg></i><b>Preis&shy;gekrönt</b><span class="arial">Deutscher Verpackungspreis &amp; World Star</span></div>
+      <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></i><b>A bis Z</b><span class="arial">Entwicklung, Fertigung und Recycling</span></div>
+    </div>
+    <div class="fuss"><b>Natürlich geht’s!</b><span class="arial">Bad Wurzach</span></div>` },
+
+  /* POSTS 4–6 · die Anzeigenmotive, CTA auf "Link in der Bio" umgestellt */
+  'instagram/post-4-arbeitgeber': { ...P45, html: () => MOTIVE.arbeitgeber(P45, { cta: 'Link in der Bio' }) },
+  'instagram/post-5-check':       { ...P45, html: () => MOTIVE.check(P45,       { cta: 'Link in der Bio' }) },
+  'instagram/post-6-stelle':      { ...P45, html: () => MOTIVE.stelle(P45,      { cta: 'Bewerbung: Link in der Bio' }) }
+};
+
 /* =====================================================================
    RENDERN
    ===================================================================== */
@@ -298,6 +404,9 @@ for (const [motiv, fn] of Object.entries(MOTIVE))
     await render(`oberland-${motiv}-${fmtName}`, f.w, f.h, fn(f));
 for (const [name, fb] of Object.entries(FACEBOOK))
   await render(name, fb.w, fb.h, fb.html());
+mkdirSync(join(HERE, 'instagram'), { recursive: true });
+for (const [name, ig] of Object.entries(INSTAGRAM))
+  await render(name, ig.w, ig.h, ig.html());
 
 await browser.close();
 if (existsSync(TMP)) unlinkSync(TMP);

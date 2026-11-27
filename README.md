@@ -202,6 +202,15 @@ aus `bilder/`.
 | `facebook-profilbild-gruen.png` | 1080 × 1080 | Alternative: weißes Original-Logo auf Hausgrün |
 | `facebook-titelbild.png` | 1640 × 856 | Logo, „Natürlich geht’s!" und Kasten in der Sicherheitszone 1092 × 616; unten rechts frei für den Button |
 
+**Instagram** – `creatives/instagram/` (Einrichtung, Bio und alle Captions in
+`instagram-setup.md`, Vorschau in `profil-vorschau.jpg`):
+
+| Datei | Format | Inhalt |
+|-------|--------|--------|
+| `instagram-profilbild.png` / `-weiss.png` | 1080 × 1080 | Original-Logo, kreis-sicher (Grün empfohlen) |
+| `highlight-jobs/-benefits/-ueber-uns/-mehrweg.png` | 1080 × 1920 | Story-Highlight-Cover |
+| `post-1-hallo.png` … `post-6-stelle.png` | 1080 × 1350 | 6 Start-Posts, ergeben zusammen ein Raster; Posts 4–6 = Anzeigenmotive mit „Link in der Bio" |
+
 **Werbetexte:** `creatives/werbetexte.md` – 3 Varianten (Benefit voran /
 Berufsbild direkt / Problem → Lösung), jede mit jedem Creative kombinierbar.
 
