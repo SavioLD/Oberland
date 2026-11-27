@@ -253,17 +253,24 @@ const FACEBOOK = {
 
   /* Titelbild 1640 × 856. Sicherheitszone 1092 × 616 mittig
      (x 274–1366, y 120–736). Unten rechts bleibt frei (Button). */
-  'facebook-titelbild': { w: 1640, h: 856, html: () => `<style>
+  'facebook-titelbild': { w: 1640, h: 856, html: () => {
+    /* Symmetrisch: Sicherheitszone (x 274–1366) in zwei gleiche Hälften à 546 px.
+       Links Logo + Slogan zentriert, rechts der Kasten mittig – beide auf der
+       horizontalen Mittellinie y = 428. */
+    const W = 560, H = Math.round(1510 * W / 1913);          // Kasten-Ausschnitt
+    const left = Math.round(274 + 546 * 1.5 - W / 2);        // Mitte rechte Hälfte = 1093
+    const top  = Math.round(428 - 0.368 * H);                // Kastenkörper (5,6–68 % der Höhe) mittig auf 428
+    return `<style>
       body{width:1640px;height:856px;background:linear-gradient(180deg,${CI.waldTop} 0%,${CI.waldMitte} 55%,${CI.waldUnten} 100%)}
-      .links{position:absolute;left:300px;top:50%;transform:translateY(-58%);width:520px}  /* vertikal mittig zum Kasten */
-      .links img{height:178px;width:auto}
-      .slogan{margin-top:30px;font-weight:700;font-size:66px;line-height:1.02}
+      .links{position:absolute;left:274px;width:546px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+      .links img{height:170px;width:auto}
+      .slogan{margin-top:26px;font-weight:700;font-size:60px;line-height:1;white-space:nowrap}
     </style>
-    ${waldhausKasten({ left: 790, top: 110, width: 600, fadeBottom: 62 })}
+    ${waldhausKasten({ left, top, width: W, fadeBottom: 62 })}
     <div class="links">
       <img src="${url(BILD.logoWeiss)}" alt="">
       <div class="slogan">Natürlich geht’s!</div>
-    </div>` }
+    </div>`; } }
 };
 
 
