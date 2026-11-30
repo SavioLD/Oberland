@@ -202,6 +202,19 @@ aus `bilder/`.
 | `facebook-profilbild-gruen.png` | 1080 × 1080 | Alternative: weißes Original-Logo auf Hausgrün |
 | `facebook-titelbild.png` | 1640 × 856 | Logo, „Natürlich geht’s!" und Kasten in der Sicherheitszone 1092 × 616; unten rechts frei für den Button |
 
+**Fokus-Motive** (empfohlen für die Kampagne) – Stelle als Headline, Benefits
+groß mit Icons, fetter CTA, je 4:5 und 9:16:
+
+| Datei | Aufbau |
+|-------|--------|
+| `oberland-fokus-liste-*.png` | „Du bist [volle Stellenbezeichnung]?" auf Grün, 6 Benefits als Checkliste, Kasten unten |
+| `oberland-fokus-kacheln-*.png` | „Wir suchen dich als …" auf Grün, 6 Benefit-Kacheln auf Weiß |
+| `oberland-fokus-sticker-*.png` | Kampagnen-Split, drei Benefit-Sticker (30 Tage Urlaub, Sicherer Job, VWL & Altersvorsorge) auf dem Kasten |
+
+Benefits: 30 Tage Urlaub · Sicherer Arbeitsplatz · Attraktive Vergütung ·
+VWL & bAV · Dienstrad-Leasing · Weiterbildung. CTA „In 60 Sekunden bewerben –
+Ohne Lebenslauf · Ohne Anschreiben".
+
 **Knaller-Motive** (laut, für maximale Aufmerksamkeit) – je 4:5 und 9:16:
 
 | Datei | Aufhänger |

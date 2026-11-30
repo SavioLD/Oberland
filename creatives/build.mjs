@@ -405,6 +405,152 @@ const KNALLER = {
   }
 };
 
+
+/* =====================================================================
+   FOKUS – Stelle + Benefits im Vordergrund, Bewerbung als ein Klick
+   Volle Stellenbezeichnung als große Headline (eine Größe, Fachrichtung
+   direkt hinter dem Beruf), Benefits groß mit Icons, fetter CTA.
+   ===================================================================== */
+const TITEL_HTML = 'Verfahrens&shy;mechaniker (m/w/d) für Kunststoff- und Kautschuk&shy;technologie Fachrichtung Formteile';
+const BI = {
+  urlaub:   '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  sicher:   '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+  geld:     '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  vorsorge: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>',
+  rad:      '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>',
+  bildung:  '<path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/>'
+};
+const BENEFITS = [
+  ['urlaub', '30 Tage Urlaub'], ['sicher', 'Sicherer Arbeitsplatz'], ['geld', 'Attraktive Vergütung'],
+  ['vorsorge', 'VWL &amp; bAV'], ['rad', 'Dienstrad-Leasing'], ['bildung', 'Weiterbildung']
+];
+const ic = (k, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${BI[k]}</svg>`;
+const FK_CSS = `
+  .titel{font-weight:800;line-height:1.04;letter-spacing:-.012em;hyphens:manual}
+  .hook{font-weight:900;text-transform:uppercase;letter-spacing:.1em}
+  .chips{display:flex;gap:12px;flex-wrap:wrap}
+  .chip{font-weight:700;font-size:26px;padding:10px 20px;border-radius:999px}
+  .bigcta{position:absolute;left:56px;right:56px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:900;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+  .bigcta svg{stroke:currentColor}
+  .ohne{position:absolute;left:0;right:0;text-align:center;font-weight:700}
+  .kasten{position:absolute;filter:drop-shadow(0 34px 38px rgba(0,0,0,.5))}
+`;
+
+const FOKUS = {
+  /* 1 · LISTE – "Du bist …?" auf Grün, Benefits als große Checkliste, Kasten ragt unten herein */
+  liste(f) {
+    const v = f.h > 1500;
+    const T = v ? 250 : 56;
+    const tFs = v ? 72 : 68;
+    const hookTop = T + (v ? 132 : 112);
+    const titelTop = hookTop + (v ? 56 : 52);
+    const chipsTop = titelTop + Math.round(4 * tFs * 1.04) + (v ? 28 : 22);
+    const cardTop = chipsTop + (v ? 84 : 76);
+    const row = v ? 86 : 78, cardH = (v ? 100 : 92) + 3 * row;
+    const ctaTop = cardTop + cardH + (v ? 40 : 32), ctaH = v ? 126 : 116;
+    const kW = v ? 860 : 760, kTop = ctaTop + ctaH + (v ? 80 : 70);
+    return `<style>${FK_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:radial-gradient(110% 70% at 20% 20%,#2b7246 0%,${CI.gruen} 45%,${CI.gruenTief} 100%)}
+      .kopf{position:absolute;left:56px;right:56px;top:${T}px;display:flex;justify-content:space-between;align-items:center}
+      .kopf img{height:${v ? 100 : 90}px;width:auto}
+      .stamp{font-weight:900;font-size:26px;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:${CI.gruen};padding:12px 22px;border-radius:0 16px 0 16px}
+      .hook{position:absolute;left:56px;top:${hookTop}px;font-size:${v ? 42 : 38}px;color:${CI.silberHell}}
+      .titel{position:absolute;left:56px;right:36px;top:${titelTop}px;font-size:${tFs}px;color:#fff}
+      .chips{position:absolute;left:56px;top:${chipsTop}px}
+      .chip{color:#fff;border:2px solid rgba(255,255,255,.55)}
+      .card{position:absolute;left:56px;right:56px;top:${cardTop}px;height:${cardH}px;background:#fff;border-radius:0 40px 0 40px;padding:${v ? 34 : 30}px 38px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+      .card h3{font-weight:900;font-size:${v ? 30 : 28}px;letter-spacing:.08em;text-transform:uppercase;color:${CI.silber}}
+      .card ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:${v ? 14 : 10}px}
+      .card li{height:${row}px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:${v ? 35 : 33}px;color:${CI.schwarz};line-height:1.08}
+      .card li i{flex:0 0 auto;width:${v ? 58 : 54}px;height:${v ? 58 : 54}px;border-radius:50%;background:${CI.gruen};display:grid;place-items:center}
+      .card li i svg{width:${v ? 31 : 29}px;height:${v ? 31 : 29}px;stroke:#fff}
+      .bigcta{top:${ctaTop}px;height:${ctaH}px;background:#fff;color:${CI.gruen};font-size:${v ? 52 : 48}px}
+      .bigcta svg{width:${v ? 48 : 44}px;height:${v ? 48 : 44}px}
+      .ohne{top:${ctaTop + ctaH + (v ? 22 : 16)}px;font-size:${v ? 30 : 28}px;color:${CI.silberHell}}
+    </style>
+    <img class="kasten" src="${url(BILD.kastenFrei)}" style="left:${Math.round((f.w - kW) / 2)}px;top:${kTop}px;width:${kW}px" alt="">
+    <div class="kopf"><img src="${url(BILD.logoWeiss)}" alt=""><span class="stamp">Wir stellen ein</span></div>
+    <div class="hook">Du bist</div>
+    <div class="titel">${TITEL_HTML}?</div>
+    <div class="chips"><span class="chip">Vollzeit</span><span class="chip">3-Schicht</span><span class="chip">Bad Wurzach</span></div>
+    <div class="card"><h3>Das bekommst du bei uns</h3><ul>${BENEFITS.map(([k, t]) => `<li><i>${ic(k)}</i>${t}</li>`).join('')}</ul></div>
+    <div class="bigcta">In 60 Sekunden bewerben ${PFEIL}</div>
+    <div class="ohne arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  },
+
+  /* 2 · KACHELN – Stelle groß auf Grün, darunter 6 große Benefit-Kacheln */
+  kacheln(f) {
+    const v = f.h > 1500;
+    const T = v ? 250 : 56;
+    const tFs = v ? 70 : 64;
+    const titelTop = T + (v ? 180 : 160);
+    const greenH = titelTop + Math.round(4 * tFs * 1.04) + (v ? 70 : 56);
+    const tileTop = greenH + (v ? 44 : 34), tileH = v ? 222 : 212, gap = v ? 20 : 18;
+    const ctaTop = tileTop + 2 * tileH + gap + (v ? 46 : 34), ctaH = v ? 126 : 116;
+    return `<style>${FK_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:#fefefe;color:${CI.schwarz}}
+      .top{position:absolute;left:0;right:0;top:0;height:${greenH}px;background:linear-gradient(160deg,${CI.gruenTief} 0%,${CI.gruen} 100%);border-radius:0 0 0 70px}
+      .kopf{position:absolute;left:56px;right:56px;top:${T}px;display:flex;justify-content:space-between;align-items:center}
+      .kopf img{height:${v ? 100 : 90}px;width:auto}
+      .kopf span{font-weight:900;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:${CI.silberHell}}
+      .hook{position:absolute;left:56px;top:${titelTop - (v ? 58 : 52)}px;font-size:${v ? 38 : 34}px;color:#fff}
+      .titel{position:absolute;left:56px;right:36px;top:${titelTop}px;font-size:${tFs}px;color:#fff}
+      .tiles{position:absolute;left:56px;right:56px;top:${tileTop}px;display:grid;grid-template-columns:repeat(3,1fr);gap:${gap}px}
+      .tile{height:${tileH}px;background:#eef3ef;border:2px solid rgba(34,93,57,.16);border-radius:0 30px 0 30px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between}
+      .tile i{width:${v ? 70 : 66}px;height:${v ? 70 : 66}px;border-radius:50%;background:${CI.gruen};display:grid;place-items:center}
+      .tile i svg{width:${v ? 36 : 34}px;height:${v ? 36 : 34}px;stroke:#fff}
+      .tile b{font-weight:900;font-size:${v ? 35 : 33}px;line-height:1.08;color:${CI.gruen}}
+      .bigcta{top:${ctaTop}px;height:${ctaH}px;background:${CI.gruen};color:#fff;font-size:${v ? 52 : 48}px}
+      .bigcta svg{width:${v ? 48 : 44}px;height:${v ? 48 : 44}px}
+      .ohne{top:${ctaTop + ctaH + (v ? 22 : 16)}px;font-size:${v ? 30 : 28}px;color:#65686a}
+    </style>
+    <div class="top"></div>
+    <div class="kopf"><img src="${url(BILD.logoWeiss)}" alt=""><span>Bad Wurzach · Vollzeit</span></div>
+    <div class="hook hook">Wir suchen dich als</div>
+    <div class="titel">${TITEL_HTML}</div>
+    <div class="tiles">${BENEFITS.map(([k, t]) => `<div class="tile"><i>${ic(k)}</i><b>${t}</b></div>`).join('')}</div>
+    <div class="bigcta">In 60 Sekunden bewerben ${PFEIL}</div>
+    <div class="ohne arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  },
+
+  /* 3 · STICKER – Kampagnen-Split, Stelle groß, drei Benefit-Sticker auf dem Kasten */
+  sticker(f) {
+    const v = f.h > 1500;
+    const T = v ? 250 : 56;
+    const tFs = v ? 70 : 64;
+    const titelTop = T + (v ? 180 : 158);
+    const stTop = titelTop + Math.round(4 * tFs * 1.04) + (v ? 46 : 34), st = v ? 270 : 240;
+    const kW = v ? 840 : 720, kTop = stTop + st - (v ? 110 : 110);
+    const ctaTop = v ? 1350 : 1110, ctaH = v ? 126 : 112;
+    return `<style>${FK_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:linear-gradient(90deg,${CI.bannerSilber} 0 50%,${CI.bannerGruen} 50% 100%)}
+      .kopf{position:absolute;left:56px;right:56px;top:${T}px;display:flex;justify-content:space-between;align-items:center}
+      .kopf img{height:${v ? 96 : 86}px;width:auto}
+      .kopf span{font-weight:900;font-size:26px;letter-spacing:.1em;text-transform:uppercase}
+      .hook{position:absolute;left:0;right:0;text-align:center;top:${titelTop - (v ? 58 : 52)}px;font-size:${v ? 36 : 32}px;color:#fff}
+      .titel{position:absolute;left:46px;right:46px;top:${titelTop}px;font-size:${tFs}px;color:#fff;text-align:center;text-shadow:0 4px 24px rgba(0,0,0,.2)}
+      .stk{position:absolute;top:${stTop}px;width:${st}px;height:${st}px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.02;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+      .stk b{display:block;font-size:${v ? 92 : 82}px;letter-spacing:-.03em}
+      .stk span{display:block;font-size:${v ? 31 : 28}px;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+      .s1{left:${v ? 46 : 50}px;background:#fff;color:${CI.gruen};transform:rotate(-8deg)}
+      .s2{left:50%;margin-left:${-st / 2}px;top:${stTop + (v ? 64 : 54)}px;background:${CI.gruenTief};color:#fff;border:6px solid #fff;transform:rotate(5deg)}
+      .s3{right:${v ? 46 : 50}px;background:#fff;color:${CI.gruen};transform:rotate(-4deg)}
+      .bigcta{top:${ctaTop}px;height:${ctaH}px;background:#fff;color:${CI.gruen};font-size:${v ? 52 : 46}px}
+      .bigcta svg{width:${v ? 48 : 42}px;height:${v ? 48 : 42}px}
+      .ohne{top:${ctaTop + ctaH + (v ? 22 : 16)}px;font-size:${v ? 30 : 27}px;color:#fff}
+    </style>
+    <img class="kasten" src="${url(BILD.kastenFrei)}" style="left:${Math.round((f.w - kW) / 2)}px;top:${kTop}px;width:${kW}px" alt="">
+    <div class="kopf"><span>Wir stellen ein</span><img src="${url(BILD.logoWeiss)}" alt=""></div>
+    <div class="hook hook">Bad Wurzach · Vollzeit · 3-Schicht</div>
+    <div class="titel">${TITEL_HTML}</div>
+    <div class="stk s1"><div><b>30</b><span>Tage<br>Urlaub</span></div></div>
+    <div class="stk s2"><div><span style="margin:0 0 4px">Sicherer</span><b style="font-size:${v ? 92 : 82}px">Job</b></div></div>
+    <div class="stk s3"><div><b style="font-size:${v ? 70 : 62}px">VWL</b><span>&amp; Alters&shy;vorsorge</span></div></div>
+    <div class="bigcta">In 60 Sekunden bewerben ${PFEIL}</div>
+    <div class="ohne arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  }
+};
+
 /* =====================================================================
    INSTAGRAM – Profilbild, Story-Highlight-Cover, 6 Start-Posts
    Posts 1080 × 1350 (4:5). Das Profilraster zeigt 3:4 – dabei fallen
@@ -535,6 +681,9 @@ async function render(name, w, h, body) {
 for (const [motiv, fn] of Object.entries(MOTIVE))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-${motiv}-${fmtName}`, f.w, f.h, fn(f));
+for (const [motiv, fn] of Object.entries(FOKUS))
+  for (const [fmtName, f] of Object.entries(FORMATE))
+    await render(`oberland-fokus-${motiv}-${fmtName}`, f.w, f.h, fn(f));
 for (const [motiv, fn] of Object.entries(KNALLER))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-knaller-${motiv}-${fmtName}`, f.w, f.h, fn(f));
