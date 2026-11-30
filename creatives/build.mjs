@@ -51,7 +51,8 @@ const BILD = {
   logoWeiss: 'bilder/oberlandmv-logo-weiss.svg',               // Original von oberlandmv.com
   logoFarbe: 'bilder/oberlandmv-logo-farbig.png',              // Original (Grün + Silber), 2000 × 2000 mit Weißraum
   logoFarbeEng: 'bilder/web/logo-farbig.png',                  // dasselbe Logo, nur Weißraum beschnitten
-  auszeichnung: 'bilder/Auszeichnung_DV-1793888068.jpg'        // 2637 × 1758
+  auszeichnung: 'bilder/Auszeichnung_DV-1793888068.jpg',       // 2637 × 1758
+  kastenFrei: 'bilder/web/waldhaus-kasten-frei.png'            // freigestellt aus dem Waldhaus-Plakat (creatives/kasten-freistellen.py)
 };
 for (const [k, p] of Object.entries(BILD)) {
   if (!existsSync(join(ROOT, p))) { console.error(`Bild fehlt: ${p} (${k})`); process.exit(1); }
@@ -274,6 +275,136 @@ const FACEBOOK = {
 };
 
 
+
+/* =====================================================================
+   KNALLER – vier laute Motive (riesige Typo, harte Kontraste, Wortspiele)
+   Jedes Motiv: ein Aufhänger + unten die volle Stellenbezeichnung (Beruf
+   und Fachrichtung in einem Stück), Qualifikationshinweis und CTA.
+   ===================================================================== */
+const TITEL = 'Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile';
+const KN_CSS = `
+  .gross{font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:.86}
+  .karte{position:absolute;left:48px;right:48px;border-radius:0 40px 0 40px;padding:32px 40px;display:flex;align-items:center;gap:26px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  .karte .t{flex:1}
+  .karte .t b{display:block;font-weight:800;font-size:30px;line-height:1.2}
+  .karte .t span{display:block;margin-top:10px;font-size:23px}
+  .karte .cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:29px;padding:22px 28px;border-radius:999px;white-space:nowrap}
+  .karte .cta svg{width:28px;height:28px}
+  .karte.hell{background:#fff;color:${CI.schwarz}} .karte.hell b{color:${CI.gruen}} .karte.hell span{color:#65686a} .karte.hell .cta{background:${CI.gruen};color:#fff}
+  .karte.gruen{background:${CI.gruen};color:#fff} .karte.gruen span{color:${CI.silberHell}} .karte.gruen .cta{background:#fff;color:${CI.gruen}}
+  .kasten{position:absolute;filter:drop-shadow(0 34px 38px rgba(0,0,0,.5))}
+`;
+const jobKarte = (top, art = 'hell', cta = 'Jetzt bewerben') => `
+  <div class="karte ${art}" style="top:${top}px">
+    <div class="t"><b>${TITEL}</b><span class="arial">Bad Wurzach · Abgeschlossene Ausbildung vorausgesetzt</span></div>
+    <span class="cta">${cta} ${PFEIL}</span>
+  </div>`;
+
+const KNALLER = {
+  /* A · Riesige Frage, der Kasten bricht vorne durch die Schrift.
+     Der Kasten überdeckt nur das untere Drittel von "KASTEN?" – lesbar bleibt es. */
+  kasten(f) {
+    const v = f.h > 1500;
+    const T = v ? 250 : 70;
+    const fs = v ? 206 : 192, lh = fs * .86;
+    const z4 = T + 3 * lh;                       // Oberkante Zeile 4
+    const kW = v ? 840 : 900;
+    const kTop = Math.round(z4 + fs * .62);      // Kasten beginnt im unteren Drittel der Buchstaben
+    const karte = v ? 1330 : 1112;
+    return `<style>${KN_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:radial-gradient(120% 80% at 30% 35%,#2b7246 0%,${CI.gruen} 38%,${CI.gruenTief} 100%)}
+      .logo{position:absolute;right:60px;top:${T + 6}px;height:${v ? 104 : 92}px;width:auto}
+      .h{position:absolute;left:56px;top:${T}px;font-size:${fs}px;color:#fff}
+      .h span{display:block}
+      .h .s{color:${CI.silberHell}}
+    </style>
+    <img class="logo" src="${url(BILD.logoWeiss)}" alt="">
+    <div class="h gross"><span>Hast</span><span>du was</span><span class="s">auf dem</span><span>Kasten?</span></div>
+    <img class="kasten" src="${url(BILD.kastenFrei)}" style="left:${Math.round((f.w - kW) / 2)}px;top:${kTop}px;width:${kW}px" alt="">
+    ${jobKarte(karte)}`;
+  },
+
+  /* B · Wortspiel Mehrweg: "Kein Einweg-Job." im Kampagnen-Split Silber | Grün */
+  einweg(f) {
+    const v = f.h > 1500;
+    const T = v ? 250 : 64;
+    const fs = v ? 200 : 180, lh = fs * .86;
+    const hTop = T + 120;
+    const subTop = Math.round(hTop + 3 * lh + 22);
+    const bandTop = subTop + (v ? 76 : 66), bandH = v ? 470 : 420;
+    const karte = v ? 1330 : 1112;
+    return `<style>${KN_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:linear-gradient(90deg,${CI.bannerSilber} 0 50%,${CI.bannerGruen} 50% 100%)}
+      .kopf{position:absolute;left:56px;right:56px;top:${T}px;display:flex;justify-content:space-between;align-items:center}
+      .kopf span{font-weight:800;font-size:25px;letter-spacing:.12em;text-transform:uppercase}
+      .kopf img{height:84px;width:auto}
+      .h{position:absolute;left:0;right:0;top:${hTop}px;text-align:center;font-size:${fs}px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.18)}
+      .h span{display:block}
+      .sub{position:absolute;left:0;right:0;top:${subTop}px;text-align:center;font-weight:700;font-size:${v ? 46 : 42}px;color:#fff}
+      .sub i{font-style:normal;background:#fff;color:${CI.gruen};padding:4px 18px;border-radius:0 14px 0 14px}
+    </style>
+    ${bannerKasten({ top: bandTop, height: bandH })}
+    <div class="kopf"><span>Wir stellen ein</span><img src="${url(BILD.logoWeiss)}" alt=""></div>
+    <div class="h gross"><span>Kein</span><span>Einweg-</span><span>Job.</span></div>
+    <div class="sub">Sondern <i>Mehrweg.</i></div>
+    ${jobKarte(karte)}`;
+  },
+
+  /* C · Benefit als riesige Zahl auf Weiß */
+  dreissig(f) {
+    const v = f.h > 1500;
+    const T = v ? 240 : 52;
+    const zTop = T + (v ? 30 : 20), zFs = v ? 640 : 600;
+    const wTop = zTop + Math.round(zFs * .78) - 20, wFs = v ? 150 : 138;
+    const pTop = wTop + Math.round(2 * wFs * .86) + 30;
+    const karte = v ? 1330 : 1112;
+    const kW = 600, kH = Math.round(kW * 763 / 1338);
+    return `<style>${KN_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:#fefefe;color:${CI.schwarz}}
+      .logo{position:absolute;right:56px;top:${T}px;height:${v ? 130 : 118}px;width:auto}
+      .zahl{position:absolute;left:34px;top:${zTop}px;font-size:${zFs}px;color:${CI.gruen};line-height:.78;letter-spacing:-.06em}
+      .wort{position:absolute;left:56px;top:${wTop}px;font-size:${wFs}px;color:${CI.schwarz}}
+      .wort span{display:block}
+      .wort .s{color:${CI.silber}}
+      .plus{position:absolute;left:56px;top:${pTop}px;font-size:${v ? 34 : 31}px;line-height:1.35;color:#3e403f;max-width:440px}
+      .plus b{color:${CI.gruen}}
+    </style>
+    <img class="logo" src="${url(BILD.logoFarbeEng)}" alt="">
+    <div class="zahl gross">30</div>
+    <div class="wort gross"><span>Tage</span><span class="s">Urlaub.</span></div>
+    <div class="plus arial">Plus <b>sicherer Arbeitsplatz</b>, attraktive Vergütung und <b>VWL &amp; bAV</b>.</div>
+    <img class="kasten" src="${url(BILD.kastenFrei)}" style="left:${f.w + 70 - kW}px;top:${karte - kH + 54}px;width:${kW}px" alt="">
+    ${jobKarte(karte, 'gruen')}`;
+  },
+
+  /* D · Produktstolz: "Du fertigst sie. Europa füllt sie." */
+  europa(f) {
+    const v = f.h > 1500;
+    const T = v ? 250 : 56;
+    const fs = v ? 136 : 120, lh = fs * .86;
+    const h1Top = T + (v ? 130 : 116);
+    const imgTop = Math.round(h1Top + 2 * lh + (v ? 44 : 34));
+    const imgH = v ? 400 : 370;
+    const h2Top = imgTop + imgH + (v ? 40 : 34);
+    const karte = v ? 1350 : 1112;
+    return `<style>${KN_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:linear-gradient(180deg,${CI.gruenTief} 0%,${CI.gruen} 100%)}
+      .kopf{position:absolute;left:56px;right:56px;top:${T}px;display:flex;justify-content:space-between;align-items:center}
+      .kopf span{font-weight:800;font-size:25px;letter-spacing:.12em;text-transform:uppercase;color:${CI.silberHell}}
+      .kopf img{height:${v ? 96 : 84}px;width:auto}
+      .h{position:absolute;left:56px;font-size:${fs}px;color:#fff}
+      .h span{display:block}
+      .h .s{color:${CI.silberHell}}
+      .bild{position:absolute;left:0;right:0;top:${imgTop}px;height:${imgH}px;background:url('${url(BILD.produkt)}') center/cover no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+    </style>
+    <div class="kopf"><span>Wir stellen ein</span><img src="${url(BILD.logoWeiss)}" alt=""></div>
+    <div class="h gross" style="top:${h1Top}px"><span>Du fertigst</span><span class="s">sie.</span></div>
+    <div class="bild"></div>
+    <div class="h gross" style="top:${h2Top}px"><span>Europa</span><span class="s">füllt sie.</span></div>
+    ${jobKarte(karte)}`;
+  }
+};
+
 /* =====================================================================
    INSTAGRAM – Profilbild, Story-Highlight-Cover, 6 Start-Posts
    Posts 1080 × 1350 (4:5). Das Profilraster zeigt 3:4 – dabei fallen
@@ -404,6 +535,9 @@ async function render(name, w, h, body) {
 for (const [motiv, fn] of Object.entries(MOTIVE))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-${motiv}-${fmtName}`, f.w, f.h, fn(f));
+for (const [motiv, fn] of Object.entries(KNALLER))
+  for (const [fmtName, f] of Object.entries(FORMATE))
+    await render(`oberland-knaller-${motiv}-${fmtName}`, f.w, f.h, fn(f));
 for (const [name, fb] of Object.entries(FACEBOOK))
   await render(name, fb.w, fb.h, fb.html());
 mkdirSync(join(HERE, 'instagram'), { recursive: true });

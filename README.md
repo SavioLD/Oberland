@@ -202,6 +202,20 @@ aus `bilder/`.
 | `facebook-profilbild-gruen.png` | 1080 × 1080 | Alternative: weißes Original-Logo auf Hausgrün |
 | `facebook-titelbild.png` | 1640 × 856 | Logo, „Natürlich geht’s!" und Kasten in der Sicherheitszone 1092 × 616; unten rechts frei für den Button |
 
+**Knaller-Motive** (laut, für maximale Aufmerksamkeit) – je 4:5 und 9:16:
+
+| Datei | Aufhänger |
+|-------|-----------|
+| `oberland-knaller-kasten-*.png` | „Hast du was auf dem Kasten?" riesig, der freigestellte Kasten bricht vorne durch die Schrift |
+| `oberland-knaller-einweg-*.png` | „Kein Einweg-Job. Sondern Mehrweg." – Wortspiel für sicheren Arbeitsplatz, Kampagnen-Split Silber \| Grün |
+| `oberland-knaller-dreissig-*.png` | „30 Tage Urlaub." als riesige Zahl auf Weiß |
+| `oberland-knaller-europa-*.png` | „Du fertigst sie. Europa füllt sie." mit Produktbild |
+
+Alle mit voller Stellenbezeichnung (Beruf + Fachrichtung in einem Stück),
+„Abgeschlossene Ausbildung vorausgesetzt" und CTA. Der freigestellte Kasten
+(`bilder/web/waldhaus-kasten-frei.png`) entsteht mit
+`python3 creatives/kasten-freistellen.py` aus dem Waldhaus-Plakat.
+
 **Instagram** – `creatives/instagram/` (Einrichtung, Bio und alle Captions in
 `instagram-setup.md`, Vorschau in `profil-vorschau.jpg`):
 
