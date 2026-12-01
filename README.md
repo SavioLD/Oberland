@@ -202,6 +202,19 @@ aus `bilder/`.
 | `facebook-profilbild-gruen.png` | 1080 × 1080 | Alternative: weißes Original-Logo auf Hausgrün |
 | `facebook-titelbild.png` | 1640 × 856 | Logo, „Natürlich geht’s!" und Kasten in der Sicherheitszone 1092 × 616; unten rechts frei für den Button |
 
+**Premium-Motive** (empfohlen) – farbig, hochwertig, mit klarem Grund zur
+Bewerbung, je 4:5 und 9:16. Farben aus der Oberland-Produktserie
+(`bilder/oberland-website/`, Fotos von oberlandmv.com):
+
+| Datei | Aufbau |
+|-------|--------|
+| `oberland-premium-mosaik-*.png` | Mosaik farbiger Kästen (Rot, Gelb, Blau, Navy, Grün, Orange), „Kästen für ganz Europa. Gefertigt von dir.", Stelle, 4 Benefits, CTA |
+| `oberland-premium-gruende-*.png` | Blaues Produktfoto, „3 Gründe, dich jetzt zu bewerben": Sicher seit fast 60 Jahren · Hightech an deiner Anlage · Mehr für dich |
+| `oberland-premium-preis-*.png` | Award-Motiv (Rot), „Preisgekrönte Kästen. Gemacht von Profis wie dir.", Stelle, 4 Benefits, CTA |
+
+Hinweis: Auf den Produktfotos sind Biermarken zu sehen. Meta kann solche
+Anzeigen als alkoholbezogen einstufen – Zielgruppe ab 18 Jahren einstellen.
+
 **Max-Motive** (am lautesten) – je 4:5 und 9:16:
 
 | Datei | Look |

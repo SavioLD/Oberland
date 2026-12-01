@@ -711,6 +711,146 @@ const MAX = {
   }
 };
 
+
+/* =====================================================================
+   PREMIUM – hochwertig, farbig, mit klarem Grund zur Bewerbung.
+   Farben aus der Oberland-Produktserie (oberlandmv.com, bilder/oberland-website/):
+   jeder Kasten auf seiner Markenfarbe. Rahmen im CI (Grün/Weiß/Schwarz),
+   Stelle als ein Block, Benefits mit Icons, CTA "ohne Lebenslauf".
+   ===================================================================== */
+const MOTIV = n => url(`bilder/oberland-website/motiv-${n}.jpg`);
+const PR_CSS = `
+  .tile{position:absolute;background-size:cover;background-position:center 58%}
+  .kick{font-weight:900;font-size:26px;letter-spacing:.14em;text-transform:uppercase}
+  .titel{font-weight:800;line-height:1.1;letter-spacing:-.01em;hyphens:manual}
+  .bens{position:absolute;display:grid;grid-template-columns:1fr 1fr}
+  .bens div{display:flex;align-items:center;gap:16px;font-weight:800;line-height:1.1}
+  .bens i{flex:0 0 auto;border-radius:50%;display:grid;place-items:center}
+  .cta{position:absolute;left:56px;right:56px;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:900;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+  .cta svg{stroke:currentColor}
+  .unter{position:absolute;left:0;right:0;text-align:center;font-weight:700}
+`;
+const BEN4 = [['urlaub', '30 Tage Urlaub'], ['sicher', 'Sicherer Arbeitsplatz'], ['vorsorge', 'VWL &amp; bAV'], ['rad', 'Dienstrad-Leasing']];
+
+const PREMIUM = {
+  /* 1 · MOSAIK – die farbige Produktserie: "Kästen für ganz Europa. Gefertigt von dir." */
+  mosaik(f) {
+    const v = f.h > 1500;
+    const tw = 360, th = v ? 360 : 300;            // Kacheln: volle Breite, in 4:5 etwas flacher
+    const mH = 2 * th;
+    const cardTop = mH - (v ? 92 : 88), cardH = v ? 214 : 200;
+    const panelTop = mH - 30;
+    const kickTop = cardTop + cardH + (v ? 34 : 30);
+    const tTop = kickTop + 44, tFs = v ? 46 : 43;
+    const bTop = tTop + Math.round(3 * tFs * 1.1) + (v ? 34 : 26), bFs = v ? 31 : 29, bRow = v ? 66 : 58;
+    const ctaTop = bTop + 2 * bRow + (v ? 34 : 26), ctaH = v ? 116 : 106;
+    const tiles = ['stiegl', 'ottakringer', 'puntigamer', 'hacker-pschorr', 'waldhaus', 'schoefferhofer'];
+    const unten = ['paulaner', 'hofbraeu', 'freistaedter'];
+    return `<style>${PR_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:${CI.gruenTief}}
+      .panel{position:absolute;left:0;right:0;top:${panelTop}px;bottom:${v ? th - 40 : 0}px;background:linear-gradient(180deg,${CI.gruen} 0%,${CI.gruenTief} 100%);clip-path:${v ? 'polygon(0 46px,100% 0,100% calc(100% - 46px),0 100%)' : 'polygon(0 46px,100% 0,100% 100%,0 100%)'}}
+      .card{position:absolute;left:56px;right:56px;top:${cardTop}px;height:${cardH}px;background:#fff;border-radius:0 36px 0 36px;padding:24px 30px 24px 34px;box-shadow:0 22px 50px rgba(0,0,0,.35);display:flex;align-items:center;gap:24px}
+      .card .tx{flex:1}
+      .card b{display:block;font-weight:900;font-size:${v ? 48 : 45}px;line-height:1.04;color:${CI.gruen};letter-spacing:-.01em}
+      .card span{display:block;margin-top:10px;font-size:${v ? 25 : 23}px;line-height:1.3;color:#3e403f}
+      .card img{flex:0 0 auto;height:${v ? 104 : 96}px;width:auto}
+      .kick{position:absolute;left:56px;top:${kickTop}px;color:${CI.silberHell}}
+      .titel{position:absolute;left:56px;right:56px;top:${tTop}px;font-size:${tFs}px;color:#fff}
+      .bens{left:56px;right:56px;top:${bTop}px;gap:0 24px}
+      .bens div{height:${bRow}px;font-size:${bFs}px;color:#fff}
+      .bens i{width:${bFs + 22}px;height:${bFs + 22}px;background:#fff}
+      .bens i svg{width:${bFs - 2}px;height:${bFs - 2}px;stroke:${CI.gruen}}
+      .cta{top:${ctaTop}px;height:${ctaH}px;background:#fff;color:${CI.gruen};font-size:${v ? 46 : 42}px}
+      .cta svg{width:${v ? 42 : 38}px;height:${v ? 42 : 38}px}
+      .unter{top:${ctaTop + ctaH + (v ? 22 : 16)}px;font-size:${v ? 29 : 26}px;color:${CI.silberHell}}
+    </style>
+    ${tiles.map((n, i) => `<div class="tile" style="left:${(i % 3) * tw}px;top:${Math.floor(i / 3) * th}px;width:${tw}px;height:${th}px;background-image:url('${MOTIV(n)}')"></div>`).join('')}
+    ${v ? unten.map((n, i) => `<div class="tile" style="left:${i * tw}px;top:${f.h - th}px;width:${tw}px;height:${th}px;background-image:url('${MOTIV(n)}')"></div>`).join('') : ''}
+    <div class="panel"></div>
+    <div class="card"><div class="tx"><b>Kästen für ganz Europa.<br>Gefertigt von dir.</b><span class="arial">Langlebige Mehrweg-Getränkekästen – mit Qualitätsanspruch seit fast 60 Jahren.</span></div><img src="${url(BILD.logoFarbeEng)}" alt=""></div>
+    <div class="kick">Wir suchen dich als</div>
+    <div class="titel">${TITEL_GROSS}</div>
+    <div class="bens">${BEN4.map(([k, t]) => `<div><i>${ic(k, 2.1)}</i>${t}</div>`).join('')}</div>
+    <div class="cta">In 60 Sekunden bewerben ${PFEIL}</div>
+    <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  },
+
+  /* 2 · 3 GRÜNDE – farbiges Produktfoto + drei nummerierte Gründe */
+  gruende(f) {
+    const v = f.h > 1500;
+    const phH = v ? 640 : 460;
+    const hTop = phH + (v ? 50 : 38);
+    const rTop = hTop + (v ? 92 : 76), rH = v ? 128 : 100;
+    const bandTop = rTop + 3 * rH + (v ? 30 : 20);
+    const tTop = bandTop + (v ? 92 : 80), tFs = v ? 40 : 37;
+    const ctaTop = tTop + Math.round(2 * tFs * 1.1) + (v ? 30 : 24), ctaH = v ? 112 : 100;
+    return `<style>${PR_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:#fefefe;color:${CI.schwarz}}
+      .foto{position:absolute;left:0;right:0;top:0;height:${phH}px;background:url('${MOTIV('puntigamer')}') center 62%/cover no-repeat}
+      .logo{position:absolute;left:56px;top:${v ? 260 : 46}px;height:${v ? 92 : 82}px;width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+      .h{position:absolute;left:56px;right:56px;top:${hTop}px;font-weight:900;font-size:${v ? 54 : 48}px;line-height:1.02;color:${CI.gruen};letter-spacing:-.015em}
+      .r{position:absolute;left:56px;right:56px;height:${rH}px;display:flex;align-items:center;gap:24px;border-top:2px solid rgba(34,93,57,.12)}
+      .r .n{flex:0 0 auto;width:${v ? 84 : 70}px;height:${v ? 84 : 70}px;border-radius:0 22px 0 22px;background:${CI.gruen};color:#fff;display:grid;place-items:center;font-weight:900;font-size:${v ? 48 : 40}px}
+      .r b{display:block;font-weight:900;font-size:${v ? 38 : 34}px;line-height:1.05;color:${CI.schwarz}}
+      .r span{display:block;margin-top:6px;font-size:${v ? 27 : 24}px;color:#3e403f}
+      .band{position:absolute;left:0;right:0;top:${bandTop}px;bottom:0;background:linear-gradient(180deg,${CI.gruen} 0%,${CI.gruenTief} 100%)}
+      .kick{position:absolute;left:56px;top:${bandTop + (v ? 46 : 38)}px;color:${CI.silberHell}}
+      .titel{position:absolute;left:56px;right:56px;top:${tTop}px;font-size:${tFs}px;color:#fff}
+      .cta{top:${ctaTop}px;height:${ctaH}px;background:#fff;color:${CI.gruen};font-size:${v ? 44 : 40}px}
+      .cta svg{width:${v ? 40 : 36}px;height:${v ? 40 : 36}px}
+      .unter{top:${ctaTop + ctaH + (v ? 20 : 14)}px;font-size:${v ? 28 : 25}px;color:${CI.silberHell}}
+    </style>
+    <div class="foto"></div>
+    <img class="logo" src="${url(BILD.logoWeiss)}" alt="">
+    <div class="h">3 Gründe, dich jetzt zu bewerben</div>
+    <div class="r" style="top:${rTop}px"><span class="n">1</span><div><b>Sicher seit fast 60 Jahren</b><span class="arial">Führend im Mehrweg für Europas Getränkebranche</span></div></div>
+    <div class="r" style="top:${rTop + rH}px"><span class="n">2</span><div><b>Hightech an deiner Anlage</b><span class="arial">Spritzguss, Robotik, IML und GID</span></div></div>
+    <div class="r" style="top:${rTop + 2 * rH}px"><span class="n">3</span><div><b>Mehr für dich</b><span class="arial">30 Tage Urlaub, VWL &amp; bAV, Dienstrad-Leasing</span></div></div>
+    <div class="band"></div>
+    <div class="kick">Wir suchen dich als</div>
+    <div class="titel">${TITEL_GROSS}</div>
+    <div class="cta">In 60 Sekunden bewerben ${PFEIL}</div>
+    <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  },
+
+  /* 3 · PREISGEKRÖNT – Award-Motiv (Rot) als Qualitätsbeweis */
+  preis(f) {
+    const v = f.h > 1500;
+    const phTop = v ? 120 : 0, phH = v ? 700 : 560;
+    const cardTop = phTop + phH - (v ? 60 : 60), cardH = v ? 196 : 186;
+    const kickTop = cardTop + cardH + (v ? 32 : 28);
+    const tTop = kickTop + 44, tFs = v ? 44 : 41;
+    const bTop = tTop + Math.round(3 * tFs * 1.1) + (v ? 30 : 24), bFs = v ? 31 : 29, bRow = v ? 62 : 56;
+    const ctaTop = bTop + 2 * bRow + (v ? 30 : 22), ctaH = v ? 112 : 104;
+    return `<style>${PR_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:#fefefe;color:${CI.schwarz}}
+      .foto{position:absolute;left:0;right:0;top:${phTop}px;height:${phH}px;background:url('${url(BILD.auszeichnung)}') center ${v ? '40%' : 'top'}/cover no-repeat}
+      .card{position:absolute;left:56px;right:56px;top:${cardTop}px;height:${cardH}px;background:${CI.gruen};color:#fff;border-radius:0 36px 0 36px;padding:24px 30px 24px 34px;box-shadow:0 22px 50px rgba(0,0,0,.3);display:flex;align-items:center;gap:24px}
+      .card .tx{flex:1}
+      .card b{display:block;font-weight:900;font-size:${v ? 48 : 45}px;line-height:1.03;letter-spacing:-.01em}
+      .card span{display:block;margin-top:10px;font-size:${v ? 25 : 23}px;color:${CI.silberHell}}
+      .card img{flex:0 0 auto;height:${v ? 96 : 88}px;width:auto}
+      .toplogo{position:absolute;left:56px;top:28px;height:64px;width:auto}
+      .kick{position:absolute;left:56px;top:${kickTop}px;color:${CI.silber}}
+      .titel{position:absolute;left:56px;right:56px;top:${tTop}px;font-size:${tFs}px;color:${CI.gruen}}
+      .bens{left:56px;right:56px;top:${bTop}px;gap:0 24px}
+      .bens div{height:${bRow}px;font-size:${bFs}px;color:${CI.schwarz}}
+      .bens i{width:${bFs + 22}px;height:${bFs + 22}px;background:${CI.gruen}}
+      .bens i svg{width:${bFs - 2}px;height:${bFs - 2}px;stroke:#fff}
+      .cta{top:${ctaTop}px;height:${ctaH}px;background:${CI.gruen};color:#fff;font-size:${v ? 44 : 40}px}
+      .cta svg{width:${v ? 40 : 36}px;height:${v ? 40 : 36}px}
+      .unter{top:${ctaTop + ctaH + (v ? 20 : 14)}px;font-size:${v ? 28 : 25}px;color:#65686a}
+    </style>
+    <div class="foto"></div>
+    <div class="card"><div class="tx"><b>Preisgekrönte Kästen.<br>Gemacht von Profis wie dir.</b><span class="arial">Deutscher Verpackungspreis &amp; World Star Packaging Award</span></div><img src="${url(BILD.logoWeiss)}" alt=""></div>
+    <div class="kick">Wir suchen dich als</div>
+    <div class="titel">${TITEL_GROSS}</div>
+    <div class="bens">${BEN4.map(([k, t]) => `<div><i>${ic(k, 2.1)}</i>${t}</div>`).join('')}</div>
+    <div class="cta">In 60 Sekunden bewerben ${PFEIL}</div>
+    <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  }
+};
+
 /* =====================================================================
    INSTAGRAM – Profilbild, Story-Highlight-Cover, 6 Start-Posts
    Posts 1080 × 1350 (4:5). Das Profilraster zeigt 3:4 – dabei fallen
@@ -841,6 +981,9 @@ async function render(name, w, h, body) {
 for (const [motiv, fn] of Object.entries(MOTIVE))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-${motiv}-${fmtName}`, f.w, f.h, fn(f));
+for (const [motiv, fn] of Object.entries(PREMIUM))
+  for (const [fmtName, f] of Object.entries(FORMATE))
+    await render(`oberland-premium-${motiv}-${fmtName}`, f.w, f.h, fn(f));
 for (const [motiv, fn] of Object.entries(MAX))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-max-${motiv}-${fmtName}`, f.w, f.h, fn(f));
