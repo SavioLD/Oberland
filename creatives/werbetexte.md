@@ -4,8 +4,9 @@ Stelle: Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie
 Fachrichtung Formteile · Bad Wurzach
 
 Drei Varianten mit unterschiedlichem Ansatz. Jede Variante ist mit **jedem**
-Creative kombinierbar – keine Bezüge auf Bildinhalte. Alle drei nennen die
-Voraussetzungen, damit vor allem passende Fachkräfte klicken.
+Creative kombinierbar – keine Bezüge auf Bildinhalte. Der Aufhänger steht in
+der ersten Zeile (sichtbar vor „Mehr anzeigen“), die Stelle immer vollständig
+mit Fachrichtung, Benefits als Haken-Liste, CTA mit „ohne Lebenslauf“.
 
 | Variante | Ansatz |
 |----------|--------|
@@ -16,54 +17,60 @@ Voraussetzungen, damit vor allem passende Fachkräfte klicken.
 ```
 VARIANTE 1
 Primärtext:
-30 Tage Urlaub. Ein sicherer Arbeitsplatz. Und Vorsorge, die mitwächst.
+30 Tage Urlaub, ein sicherer Job – und Kästen, die in ganz Europa unterwegs sind. 🌍
 
-Oberland MV in Bad Wurzach ist der führende Mehrweg-Verpackungshersteller der europäischen Getränkebranche – ausgezeichnet mit dem Deutschen Verpackungspreis und dem World Star Packaging Award. Für unsere Spritzgussfertigung suchen wir dich als Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile.
+Bei Oberland MV in Bad Wurzach fertigst du langlebige Mehrweg-Getränkekästen für Brauereien und Getränkehersteller in ganz Europa.
 
-Das bekommst du bei uns:
-✓ 30 Tage Urlaub
-✓ Attraktive Vergütung plus VWL und betriebliche Altersvorsorge
-✓ Strukturierte Einarbeitung und individuelle Weiterbildung
-✓ Dienstrad-Leasing, kostenlose Parkplätze und Mitarbeiterrabatte
+Das bekommst du:
+✅ 30 Tage Urlaub
+✅ Sicherer Arbeitsplatz in einer zukunftssicheren Branche
+✅ Attraktive Vergütung plus VWL & betriebliche Altersvorsorge
+✅ Dienstrad-Leasing & kostenlose Parkplätze
 
-Voraussetzung: abgeschlossene Ausbildung als Verfahrensmechaniker für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile, gute Deutschkenntnisse und Bereitschaft zum 3-Schicht-System.
+Gesucht: Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile – Vollzeit im 3-Schicht-System.
 
-Bewirb dich in unter 60 Sekunden – ganz ohne Lebenslauf.
+👉 In 60 Sekunden bewerben – ohne Lebenslauf.
 Überschrift:
-30 Tage Urlaub und ein sicherer Job
+30 Tage Urlaub & ein sicherer Job
 Beschreibung:
-Bad Wurzach · Bewerbung in 60 Sekunden
+Jetzt in 60 Sek. bewerben
 
 VARIANTE 2
 Primärtext:
-Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile – und Spritzguss ist genau dein Ding? Dann suchen wir dich.
+Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile? Dann suchen wir genau dich. 🔧
 
-Bei uns rüstest und richtest du Spritzgussmaschinen ein, programmierst und optimierst Prozesse, bindest Roboter und Peripherie ein und hältst automatisierte Abläufe mit IML und GID auf Kurs. Wenn's hakt, findest du den Fehler – und behebst ihn.
+Bei uns richtest du Spritzgussmaschinen ein, optimierst Prozesse und arbeitest mit Robotern, IML und GID. Das Ergebnis: Mehrweg-Kästen für ganz Europa – gefertigt von dir.
 
-So entstehen langlebige Mehrweg-Getränkekästen für Brauereien und Getränkehersteller in ganz Europa.
+✅ 30 Tage Urlaub
+✅ Sicherer Arbeitsplatz
+✅ VWL & betriebliche Altersvorsorge
+✅ Weiterbildung & strukturierte Einarbeitung
 
-Was du mitbringst: abgeschlossene Ausbildung als Verfahrensmechaniker für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile, gute Deutschkenntnisse, Bereitschaft zum 3-Schicht-System.
-Was wir bieten: sicherer Arbeitsplatz, attraktive Vergütung, 30 Tage Urlaub, strukturierte Einarbeitung mit persönlicher Begleitung.
+Vollzeit im 3-Schicht-System in Bad Wurzach.
 
-Hast du was auf dem Kasten? Dann bewirb dich in 60 Sekunden.
+👉 Jetzt in 60 Sekunden bewerben – ohne Lebenslauf, ohne Anschreiben.
 Überschrift:
 Verfahrensmechaniker (m/w/d) gesucht
 Beschreibung:
-Spritzguss · IML · GID · Bad Wurzach
+Bad Wurzach · Vollzeit
 
 VARIANTE 3
 Primärtext:
-Nur Knöpfe drücken statt Prozesse gestalten? Und nie sicher, wie es mit deinem Job weitergeht?
+Immer nur Teile fertigen, die keiner sieht? Bei uns entsteht etwas, das du im Getränkemarkt wiederfindest.
 
-Bei Oberland MV läuft das anders. Seit fast 60 Jahren entwickeln wir Mehrweglösungen, die bleiben – heute als führender Verpackungshersteller der europäischen Getränkebranche, in einer zukunftssicheren Branche.
+Oberland MV ist führend im Mehrweg für Europas Getränkebranche – ausgezeichnet mit dem Deutschen Verpackungspreis. Unsere Kästen sind in ganz Europa unterwegs.
 
-Als Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile übernimmst du Verantwortung für deine Anlagen: rüsten, einrichten, Prozesse optimieren, Qualität sichern. Mit strukturierter Einarbeitung, persönlicher Begleitung und Weiterbildung, die dich weiterbringt.
+Als Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile bekommst du:
+✅ 30 Tage Urlaub
+✅ Einen sicheren Arbeitsplatz in einer zukunftssicheren Branche
+✅ Attraktive Vergütung, VWL & bAV
+✅ Dienstrad-Leasing & Mitarbeiterevents
 
-Dazu: 30 Tage Urlaub, attraktive Vergütung, VWL und bAV, Dienstrad-Leasing und regelmäßige Mitarbeiterevents.
+Abgeschlossene Ausbildung und Bereitschaft zum 3-Schicht-System vorausgesetzt.
 
-Eine abgeschlossene Ausbildung als Verfahrensmechaniker für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile, gute Deutschkenntnisse und Bereitschaft zum 3-Schicht-System setzen wir voraus. Bewerbung in 60 Sekunden, ohne Lebenslauf.
+👉 In 60 Sekunden bewerben – ohne Lebenslauf.
 Überschrift:
-Prozesse gestalten statt nur bedienen
+Kästen für ganz Europa. Gefertigt von dir.
 Beschreibung:
-Sicherer Job im Mehrweg · Bad Wurzach
+Sicherer Job in Bad Wurzach
 ```
