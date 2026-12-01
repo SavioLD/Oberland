@@ -209,6 +209,7 @@ Bewerbung, je 4:5 und 9:16. Farben aus der Oberland-Produktserie
 | Datei | Aufbau |
 |-------|--------|
 | `oberland-premium-mosaik-*.png` | Reduziert: Mosaik farbiger Kästen (4:5 zwei, 9:16 drei Reihen), „Kästen für ganz Europa. Gefertigt von dir.", Stelle, 3 Benefits in einer Zeile, CTA |
+| `oberland-premium-mosaik-quer.png` | Mosaik im Querformat 1,91 : 1 (1920 × 1005) – links 3 × 3 Kästen, rechts Botschaft, Stelle, 3 Benefits, CTA |
 | `oberland-premium-gruende-*.png` | Blaues Produktfoto, „3 Gründe, dich jetzt zu bewerben": Sicher seit fast 60 Jahren · Hightech an deiner Anlage · Mehr für dich |
 | `oberland-premium-preis-*.png` | Award-Motiv (Rot), „Preisgekrönte Kästen. Gemacht von Profis wie dir.", Stelle, 4 Benefits, CTA |
 

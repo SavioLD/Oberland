@@ -846,6 +846,37 @@ const PREMIUM = {
   }
 };
 
+
+/* Mosaik im Querformat 1,91 : 1 (Meta Link-Anzeige / Feed quer), 1920 × 1005 */
+function mosaikQuer() {
+  const W = 1920, H = 1005, t = 335;                 // 3 × 3 Kacheln = 1005 × 1005 links
+  const tiles = ['stiegl', 'ottakringer', 'puntigamer', 'hacker-pschorr', 'waldhaus', 'schoefferhofer', 'paulaner', 'hofbraeu', 'freistaedter'];
+  const L = 1040, R = 70;                           // Textspalte rechts
+  return `<style>${PR_CSS}
+    body{width:${W}px;height:${H}px;background:${CI.gruenTief}}
+    .panel{position:absolute;left:960px;right:0;top:0;bottom:0;background:linear-gradient(180deg,${CI.gruen} 0%,${CI.gruenTief} 100%);clip-path:polygon(70px 0,100% 0,100% 100%,0 100%)}
+    .card{position:absolute;left:900px;right:${R}px;top:128px;height:176px;background:#fff;border-radius:0 40px 0 40px;padding:0 34px 0 42px;box-shadow:0 22px 50px rgba(0,0,0,.35);display:flex;align-items:center;gap:26px}
+    .card b{flex:1;font-weight:900;font-size:56px;line-height:1.04;color:${CI.gruen};letter-spacing:-.01em}
+    .card img{flex:0 0 auto;height:110px;width:auto}
+    .kick{position:absolute;left:${L}px;top:354px;color:${CI.silberHell}}
+    .titel{position:absolute;left:${L}px;right:${R}px;top:398px;font-size:46px;color:#fff}
+    .drei{position:absolute;left:${L}px;right:${R}px;top:606px;display:flex;gap:30px;font-weight:800;font-size:31px;color:#fff;white-space:nowrap}
+    .drei span{display:flex;align-items:center;gap:12px}
+    .drei svg{width:32px;height:32px;stroke:#fff;flex:0 0 auto}
+    .cta{left:${L}px;right:${R}px;top:688px;height:116px;background:#fff;color:${CI.gruen};font-size:46px}
+    .cta svg{width:42px;height:42px}
+    .unter{left:${L}px;right:${R}px;top:826px;font-size:28px;color:${CI.silberHell}}
+  </style>
+  ${tiles.map((n, i) => `<div class="tile" style="left:${(i % 3) * t}px;top:${Math.floor(i / 3) * t}px;width:${t}px;height:${t}px;background-image:url('${MOTIV(n)}')"></div>`).join('')}
+  <div class="panel"></div>
+  <div class="card"><b>Kästen für ganz Europa.<br>Gefertigt von dir.</b><img src="${url(BILD.logoFarbeEng)}" alt=""></div>
+  <div class="kick">Wir suchen dich als</div>
+  <div class="titel">${TITEL_GROSS}</div>
+  <div class="drei"><span>${HAKEN}30 Tage Urlaub</span><span>${HAKEN}Sicherer Job</span><span>${HAKEN}VWL &amp; bAV</span></div>
+  <div class="cta">In 60 Sekunden bewerben ${PFEIL}</div>
+  <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+}
+
 /* =====================================================================
    INSTAGRAM – Profilbild, Story-Highlight-Cover, 6 Start-Posts
    Posts 1080 × 1350 (4:5). Das Profilraster zeigt 3:4 – dabei fallen
@@ -979,6 +1010,7 @@ for (const [motiv, fn] of Object.entries(MOTIVE))
 for (const [motiv, fn] of Object.entries(PREMIUM))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-premium-${motiv}-${fmtName}`, f.w, f.h, fn(f));
+await render('oberland-premium-mosaik-quer', 1920, 1005, mosaikQuer());
 for (const [motiv, fn] of Object.entries(MAX))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-max-${motiv}-${fmtName}`, f.w, f.h, fn(f));
