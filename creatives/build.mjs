@@ -551,6 +551,166 @@ const FOKUS = {
   }
 };
 
+
+/* =====================================================================
+   MAX – maximal laut: Schwarz/Grün/Weiß-Kontrast, Absperrband, schräger
+   XXL-Kasten, Strahlen-Explosion, Stempel-Sticker, Marker-Balken.
+   Stelle als ein Block (Beruf + Fachrichtung), Benefits mit großen Haken,
+   riesiger CTA.
+   ===================================================================== */
+const MX_CSS = `
+  .xx{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.88}
+  .band{position:absolute;left:-60px;right:-60px;height:78px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-weight:900;font-size:32px;letter-spacing:.14em;text-transform:uppercase}
+  .titelblock{position:absolute;font-weight:800;line-height:1.08;letter-spacing:-.01em;hyphens:manual}
+  .haken{position:absolute;list-style:none;display:grid}
+  .haken li{display:flex;align-items:center;gap:20px;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:1}
+  .haken li i{flex:0 0 auto;display:grid;place-items:center;border-radius:0 14px 0 14px}
+  .haken li i svg{stroke:#fff}
+  .mega{position:absolute;left:56px;right:56px;display:flex;align-items:center;justify-content:center;gap:20px;font-weight:900;text-transform:uppercase;letter-spacing:.01em;border-radius:999px;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+  .mega svg{stroke:currentColor}
+  .stempel{position:absolute;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;text-transform:uppercase;line-height:.95;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .stempel::after{content:"";position:absolute;inset:10px;border-radius:50%;border:3px dashed currentColor;opacity:.55}
+  .unter{position:absolute;left:0;right:0;text-align:center;font-weight:700}
+  .kasten{position:absolute;filter:drop-shadow(0 40px 44px rgba(0,0,0,.6))}
+`;
+const HAKEN = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const bandText = t => Array(8).fill(t).join('&nbsp;&nbsp;•&nbsp;&nbsp;');
+const TITEL_GROSS = 'Verfahrens&shy;mechaniker (m/w/d) für Kunststoff- und Kautschuk&shy;technologie Fachrichtung Formteile';
+
+const MAX = {
+  /* 1 · SCHWARZ – maximaler Kontrast, Absperrband, schräger Kasten ragt aus dem Bild */
+  schwarz(f) {
+    const v = f.h > 1500;
+    const T = v ? 240 : 40;
+    const bandTop = T + (v ? 104 : 96);
+    const hookTop = bandTop + (v ? 130 : 118), hFs = v ? 140 : 136;
+    const tTop = hookTop + Math.round(2 * hFs * .88) + (v ? 34 : 26), tFs = v ? 50 : 46;
+    const tH = Math.round(3 * tFs * 1.08) + 56;     // Titel läuft in 3 Zeilen
+    const lTop = tTop + tH + (v ? 50 : 40), lFs = v ? 42 : 38, lGap = v ? 20 : 18;
+    const ctaTop = v ? 1350 : 1110, ctaH = v ? 132 : 122;
+    const kW = v ? 700 : 640;
+    return `<style>${MX_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:radial-gradient(70% 45% at 85% ${v ? 62 : 66}%,rgba(34,93,57,.55) 0%,rgba(34,93,57,0) 70%),${CI.schwarz}}
+      .logo{position:absolute;left:56px;top:${T}px;height:${v ? 84 : 76}px;width:auto}
+      .band{top:${bandTop}px;background:${CI.gruen};color:#fff;transform:rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+      .hook{position:absolute;left:56px;top:${hookTop}px;font-size:${hFs}px;color:#fff}
+      .hook span{display:block}.hook .g{color:#3fae6a}
+      .titelblock{left:56px;right:56px;top:${tTop}px;font-size:${tFs}px;background:#fff;color:${CI.schwarz};padding:28px 32px;border-radius:0 34px 0 34px;transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+      .titelblock b{color:${CI.gruen}}
+      .haken{left:56px;top:${lTop}px;gap:${lGap}px}
+      .haken li{font-size:${lFs}px;color:#fff}
+      .haken li i{width:${lFs + 18}px;height:${lFs + 18}px;background:${CI.gruen}}
+      .haken li i svg{width:${lFs - 6}px;height:${lFs - 6}px}
+      .mega{top:${ctaTop}px;height:${ctaH}px;background:${CI.gruen};color:#fff;font-size:${v ? 60 : 56}px;border:4px solid #fff}
+      .mega svg{width:${v ? 56 : 52}px;height:${v ? 56 : 52}px}
+      .stempel{width:${v ? 200 : 184}px;height:${v ? 200 : 184}px;right:${v ? 40 : 36}px;top:${ctaTop - (v ? 150 : 140)}px;background:#fff;color:${CI.gruen};transform:rotate(12deg)}
+      .stempel b{display:block;font-size:${v ? 70 : 64}px;letter-spacing:-.03em}
+      .stempel span{display:block;font-size:${v ? 26 : 24}px;letter-spacing:.06em}
+      .unter{top:${ctaTop + ctaH + (v ? 24 : 18)}px;font-size:${v ? 31 : 28}px;color:${CI.silberHell}}
+    </style>
+    <img class="kasten" src="${url(BILD.kastenFrei)}" style="left:${f.w - kW + (v ? 330 : 270)}px;top:${lTop - (v ? 30 : 40)}px;width:${kW}px;transform:rotate(-9deg)" alt="">
+    <img class="logo" src="${url(BILD.logoWeiss)}" alt="">
+    <div class="band">${bandText('Wir stellen ein')}</div>
+    <div class="hook xx"><span>Wir suchen</span><span class="g">dich!</span></div>
+    <div class="titelblock"><b>${TITEL_GROSS}</b></div>
+    <ul class="haken">
+      <li><i>${HAKEN}</i>30 Tage Urlaub</li>
+      <li><i>${HAKEN}</i>Sicherer Job</li>
+      <li><i>${HAKEN}</i>Attraktive Vergütung</li>
+      <li><i>${HAKEN}</i>VWL &amp; bAV</li>
+    </ul>
+    <div class="stempel"><div><b>60</b><span>Sekunden</span></div></div>
+    <div class="mega">Jetzt bewerben ${PFEIL}</div>
+    <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  },
+
+  /* 2 · BURST – Strahlen-Explosion hinter dem XXL-Kasten, harte Schatten */
+  burst(f) {
+    const v = f.h > 1500;
+    const T = v ? 240 : 46;
+    const hTop = T + (v ? 110 : 100), hFs = v ? 156 : 142;
+    const kW = v ? 900 : 820, kTop = hTop + Math.round(2 * hFs * .88) + (v ? 10 : 0);
+    const kH = Math.round(kW * 763 / 1338);
+    const tTop = kTop + kH - (v ? 40 : 50), tFs = v ? 46 : 42;
+    const ctaTop = v ? 1350 : 1122, ctaH = v ? 130 : 118;
+    return `<style>${MX_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:
+        repeating-conic-gradient(from 0deg at 50% ${v ? 46 : 50}%,rgba(255,255,255,.085) 0deg 7deg,rgba(255,255,255,0) 7deg 14deg),
+        radial-gradient(60% 45% at 50% ${v ? 46 : 50}%,#3a8a58 0%,${CI.gruen} 55%,${CI.gruenTief} 100%)}
+      .kopf{position:absolute;left:56px;right:56px;top:${T}px;display:flex;justify-content:space-between;align-items:center}
+      .kopf img{height:${v ? 88 : 80}px;width:auto}
+      .kopf span{font-weight:900;font-size:26px;letter-spacing:.12em;text-transform:uppercase;background:${CI.schwarz};color:#fff;padding:12px 22px;border-radius:0 16px 0 16px}
+      .hook{position:absolute;left:0;right:0;top:${hTop}px;text-align:center;font-size:${hFs}px;color:#fff;text-shadow:0 9px 0 ${CI.schwarz}}
+      .hook span{display:block}
+      .titelblock{left:0;right:0;top:${tTop}px;font-size:${tFs}px;background:${CI.schwarz};color:#fff;padding:30px 56px;text-align:center;transform:rotate(-2deg);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+      .tag{position:absolute;font-weight:900;text-transform:uppercase;background:#fff;color:${CI.gruen};padding:14px 22px;border-radius:0 18px 0 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);line-height:1;text-align:center}
+      .tag b{display:block;font-size:${v ? 60 : 54}px;letter-spacing:-.02em}
+      .tag span{display:block;font-size:${v ? 24 : 22}px;letter-spacing:.06em;margin-top:4px}
+      .t1{left:${v ? 40 : 36}px;top:${kTop + (v ? 40 : 30)}px;transform:rotate(-10deg)}
+      .t2{right:${v ? 40 : 36}px;top:${kTop + (v ? 10 : 0)}px;transform:rotate(8deg)}
+      .t3{right:${v ? 70 : 60}px;top:${kTop + kH - (v ? 190 : 170)}px;transform:rotate(-6deg)}
+      .mega{top:${ctaTop}px;height:${ctaH}px;background:#fff;color:${CI.gruen};font-size:${v ? 60 : 54}px;border:4px solid ${CI.schwarz}}
+      .mega svg{width:${v ? 56 : 50}px;height:${v ? 56 : 50}px}
+      .unter{top:${ctaTop + ctaH + (v ? 24 : 16)}px;font-size:${v ? 31 : 28}px;color:#fff}
+    </style>
+    <div class="kopf"><img src="${url(BILD.logoWeiss)}" alt=""><span>Bad Wurzach</span></div>
+    <div class="hook xx"><span>Wir suchen</span><span>dich!</span></div>
+    <img class="kasten" src="${url(BILD.kastenFrei)}" style="left:${Math.round((f.w - kW) / 2)}px;top:${kTop}px;width:${kW}px;transform:rotate(-4deg)" alt="">
+    <div class="tag t1"><b>30</b><span>Tage Urlaub</span></div>
+    <div class="tag t2"><b>VWL</b><span>&amp; Altersvorsorge</span></div>
+    <div class="tag t3"><b>Sicher</b><span>Zukunftsbranche</span></div>
+    <div class="titelblock">${TITEL_GROSS}</div>
+    <div class="mega">Jetzt in 60 Sek. bewerben ${PFEIL}</div>
+    <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  },
+
+  /* 3 · MARKER – Weiß, schwarze XXL-Typo mit grünen Marker-Balken */
+  marker(f) {
+    const v = f.h > 1500;
+    const T = v ? 240 : 50;
+    const sTop = T + (v ? 120 : 108), sFs = v ? 124 : 114, sLh = Math.round(sFs * .98);
+    const kickTop = sTop + 4 * sLh + (v ? 30 : 22);
+    const tTop = kickTop + (v ? 54 : 48), tFs = v ? 46 : 42;
+    const ctaTop = v ? 1350 : 1118, ctaH = v ? 130 : 118;
+    const kW = v ? 560 : 500;
+    return `<style>${MX_CSS}
+      body{width:${f.w}px;height:${f.h}px;background:#fefefe;color:${CI.schwarz}}
+      .kopf{position:absolute;left:56px;right:56px;top:${T}px;display:flex;justify-content:space-between;align-items:center}
+      .kopf img{height:${v ? 108 : 98}px;width:auto}
+      .kopf span{font-weight:900;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:${CI.silber}}
+      .stack{position:absolute;left:56px;top:${sTop}px;font-size:${sFs}px}
+      .stack div{height:${sLh}px;display:flex;align-items:center}
+      .stack .m{display:inline-block;background:${CI.gruen};color:#fff;padding:6px 20px 0;margin-left:-10px;transform:rotate(-1.5deg);border-radius:0 18px 0 18px}
+      .kick{position:absolute;left:56px;top:${kickTop}px;font-weight:900;font-size:${v ? 32 : 29}px;letter-spacing:.12em;text-transform:uppercase;color:${CI.gruen}}
+      .titelblock{left:56px;right:56px;top:${tTop}px;font-size:${tFs}px;background:${CI.schwarz};color:#fff;padding:28px 32px;border-radius:0 34px 0 34px}
+      .mega{top:${ctaTop}px;height:${ctaH}px;background:${CI.gruen};color:#fff;font-size:${v ? 60 : 54}px}
+      .mega svg{width:${v ? 56 : 50}px;height:${v ? 56 : 50}px}
+      .stempel{width:${v ? 196 : 178}px;height:${v ? 196 : 178}px;right:${v ? 44 : 40}px;top:${sTop + (v ? 10 : 6)}px;background:${CI.schwarz};color:#fff;transform:rotate(10deg)}
+      .stempel b{display:block;font-size:${v ? 38 : 34}px;letter-spacing:.01em}
+      .stempel span{display:block;font-size:${v ? 22 : 20}px;letter-spacing:.06em;margin-top:6px}
+      .unter{top:${ctaTop + ctaH + (v ? 24 : 16)}px;font-size:${v ? 31 : 28}px;color:#65686a}
+      .plus{position:absolute;left:56px;right:56px;top:${tTop + Math.round(3 * tFs * 1.08) + 56 + (v ? 40 : 30)}px;display:grid;gap:${v ? 18 : 14}px}
+      .plus div{display:flex;align-items:center;gap:18px;font-weight:900;text-transform:uppercase;font-size:${v ? 40 : 36}px;line-height:1}
+      .plus i{flex:0 0 auto;width:${v ? 56 : 52}px;height:${v ? 56 : 52}px;background:${CI.gruen};border-radius:0 14px 0 14px;display:grid;place-items:center}
+      .plus i svg{width:${v ? 34 : 32}px;height:${v ? 34 : 32}px;stroke:#fff}
+    </style>
+    <div class="kopf"><img src="${url(BILD.logoFarbeEng)}" alt=""><span>Wir stellen ein</span></div>
+    <div class="stack xx">
+      <div><span class="m">30 Tage</span></div>
+      <div>Urlaub.</div>
+      <div><span class="m">Sicherer</span></div>
+      <div>Job.</div>
+    </div>
+    <div class="stempel"><div><b>Ohne</b><span>Lebens&shy;lauf</span></div></div>
+    <img class="kasten" src="${url(BILD.kastenFrei)}" style="left:${f.w - kW + (v ? 190 : 150)}px;top:${sTop + 2 * sLh + (v ? 80 : 10)}px;width:${kW}px;transform:rotate(-8deg)" alt="">
+    <div class="kick">Wir suchen dich als</div>
+    <div class="titelblock">${TITEL_GROSS}</div>
+    <div class="plus"><div><i>${HAKEN}</i>Attraktive Vergütung</div><div><i>${HAKEN}</i>VWL &amp; bAV · Dienstrad</div></div>
+    <div class="mega">Jetzt in 60 Sek. bewerben ${PFEIL}</div>
+    <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
+  }
+};
+
 /* =====================================================================
    INSTAGRAM – Profilbild, Story-Highlight-Cover, 6 Start-Posts
    Posts 1080 × 1350 (4:5). Das Profilraster zeigt 3:4 – dabei fallen
@@ -681,6 +841,9 @@ async function render(name, w, h, body) {
 for (const [motiv, fn] of Object.entries(MOTIVE))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-${motiv}-${fmtName}`, f.w, f.h, fn(f));
+for (const [motiv, fn] of Object.entries(MAX))
+  for (const [fmtName, f] of Object.entries(FORMATE))
+    await render(`oberland-max-${motiv}-${fmtName}`, f.w, f.h, fn(f));
 for (const [motiv, fn] of Object.entries(FOKUS))
   for (const [fmtName, f] of Object.entries(FORMATE))
     await render(`oberland-fokus-${motiv}-${fmtName}`, f.w, f.h, fn(f));

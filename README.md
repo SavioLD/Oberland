@@ -202,6 +202,14 @@ aus `bilder/`.
 | `facebook-profilbild-gruen.png` | 1080 × 1080 | Alternative: weißes Original-Logo auf Hausgrün |
 | `facebook-titelbild.png` | 1640 × 856 | Logo, „Natürlich geht’s!" und Kasten in der Sicherheitszone 1092 × 616; unten rechts frei für den Button |
 
+**Max-Motive** (am lautesten) – je 4:5 und 9:16:
+
+| Datei | Look |
+|-------|------|
+| `oberland-max-schwarz-*.png` | Schwarz/Grün/Weiß, Absperrband „Wir stellen ein", „WIR SUCHEN DICH!", Stelle im weißen Block, 4 Benefits mit Haken, Stempel „60 Sekunden" |
+| `oberland-max-burst-*.png` | Strahlen-Explosion hinter dem XXL-Kasten, „WIR SUCHEN DICH!" mit hartem Schatten, Benefit-Schilder, Stelle im schwarzen Band |
+| `oberland-max-marker-*.png` | Weiß, „30 TAGE URLAUB. SICHERER JOB." mit grünen Marker-Balken, Stempel „Ohne Lebenslauf", Stelle im schwarzen Block |
+
 **Fokus-Motive** (empfohlen für die Kampagne) – Stelle als Headline, Benefits
 groß mit Icons, fetter CTA, je 4:5 und 9:16:
 
