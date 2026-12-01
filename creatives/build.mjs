@@ -733,44 +733,39 @@ const PR_CSS = `
 const BEN4 = [['urlaub', '30 Tage Urlaub'], ['sicher', 'Sicherer Arbeitsplatz'], ['vorsorge', 'VWL &amp; bAV'], ['rad', 'Dienstrad-Leasing']];
 
 const PREMIUM = {
-  /* 1 · MOSAIK – die farbige Produktserie: "Kästen für ganz Europa. Gefertigt von dir." */
+  /* 1 · MOSAIK – reduziert: Kastenwand + eine Botschaft + Stelle + 3 Benefits + CTA */
   mosaik(f) {
     const v = f.h > 1500;
-    const tw = 360, th = v ? 360 : 300;            // Kacheln: volle Breite, in 4:5 etwas flacher
-    const mH = 2 * th;
-    const cardTop = mH - (v ? 92 : 88), cardH = v ? 214 : 200;
+    const tw = 360, th = v ? 300 : 330, rows = v ? 3 : 2;
+    const mH = rows * th;
+    const cardTop = mH - 80, cardH = v ? 160 : 150;
     const panelTop = mH - 30;
-    const kickTop = cardTop + cardH + (v ? 34 : 30);
+    const kickTop = cardTop + cardH + (v ? 40 : 38);
     const tTop = kickTop + 44, tFs = v ? 46 : 43;
-    const bTop = tTop + Math.round(3 * tFs * 1.1) + (v ? 34 : 26), bFs = v ? 31 : 29, bRow = v ? 66 : 58;
-    const ctaTop = bTop + 2 * bRow + (v ? 34 : 26), ctaH = v ? 116 : 106;
-    const tiles = ['stiegl', 'ottakringer', 'puntigamer', 'hacker-pschorr', 'waldhaus', 'schoefferhofer'];
-    const unten = ['paulaner', 'hofbraeu', 'freistaedter'];
+    const bTop = tTop + Math.round(3 * tFs * 1.1) + (v ? 34 : 30);
+    const ctaTop = bTop + (v ? 84 : 78), ctaH = v ? 116 : 106;
+    const tiles = ['stiegl', 'ottakringer', 'puntigamer', 'hacker-pschorr', 'waldhaus', 'schoefferhofer', 'paulaner', 'hofbraeu', 'freistaedter'].slice(0, rows * 3);
     return `<style>${PR_CSS}
-      body{width:${f.w}px;height:${f.h}px;background:${CI.gruenTief}}
-      .panel{position:absolute;left:0;right:0;top:${panelTop}px;bottom:${v ? th - 40 : 0}px;background:linear-gradient(180deg,${CI.gruen} 0%,${CI.gruenTief} 100%);clip-path:${v ? 'polygon(0 46px,100% 0,100% calc(100% - 46px),0 100%)' : 'polygon(0 46px,100% 0,100% 100%,0 100%)'}}
-      .card{position:absolute;left:56px;right:56px;top:${cardTop}px;height:${cardH}px;background:#fff;border-radius:0 36px 0 36px;padding:24px 30px 24px 34px;box-shadow:0 22px 50px rgba(0,0,0,.35);display:flex;align-items:center;gap:24px}
-      .card .tx{flex:1}
-      .card b{display:block;font-weight:900;font-size:${v ? 48 : 45}px;line-height:1.04;color:${CI.gruen};letter-spacing:-.01em}
-      .card span{display:block;margin-top:10px;font-size:${v ? 25 : 23}px;line-height:1.3;color:#3e403f}
-      .card img{flex:0 0 auto;height:${v ? 104 : 96}px;width:auto}
+      body{width:${f.w}px;height:${f.h}px;background:linear-gradient(180deg,${CI.gruen} 0%,${CI.gruenTief} 100%)}
+      .panel{position:absolute;left:0;right:0;top:${panelTop}px;bottom:0;background:linear-gradient(180deg,${CI.gruen} 0%,${CI.gruenTief} 100%);clip-path:polygon(0 46px,100% 0,100% 100%,0 100%)}
+      .card{position:absolute;left:56px;right:56px;top:${cardTop}px;height:${cardH}px;background:#fff;border-radius:0 36px 0 36px;padding:0 30px 0 36px;box-shadow:0 22px 50px rgba(0,0,0,.35);display:flex;align-items:center;gap:24px}
+      .card b{flex:1;font-weight:900;font-size:${v ? 50 : 47}px;line-height:1.04;color:${CI.gruen};letter-spacing:-.01em}
+      .card img{flex:0 0 auto;height:${v ? 100 : 94}px;width:auto}
       .kick{position:absolute;left:56px;top:${kickTop}px;color:${CI.silberHell}}
       .titel{position:absolute;left:56px;right:56px;top:${tTop}px;font-size:${tFs}px;color:#fff}
-      .bens{left:56px;right:56px;top:${bTop}px;gap:0 24px}
-      .bens div{height:${bRow}px;font-size:${bFs}px;color:#fff}
-      .bens i{width:${bFs + 22}px;height:${bFs + 22}px;background:#fff}
-      .bens i svg{width:${bFs - 2}px;height:${bFs - 2}px;stroke:${CI.gruen}}
+      .drei{position:absolute;left:56px;right:56px;top:${bTop}px;display:flex;gap:34px;font-weight:800;font-size:${v ? 31 : 29}px;color:#fff}
+      .drei span{display:flex;align-items:center;gap:12px}
+      .drei svg{width:${v ? 32 : 30}px;height:${v ? 32 : 30}px;stroke:#fff}
       .cta{top:${ctaTop}px;height:${ctaH}px;background:#fff;color:${CI.gruen};font-size:${v ? 46 : 42}px}
       .cta svg{width:${v ? 42 : 38}px;height:${v ? 42 : 38}px}
       .unter{top:${ctaTop + ctaH + (v ? 22 : 16)}px;font-size:${v ? 29 : 26}px;color:${CI.silberHell}}
     </style>
     ${tiles.map((n, i) => `<div class="tile" style="left:${(i % 3) * tw}px;top:${Math.floor(i / 3) * th}px;width:${tw}px;height:${th}px;background-image:url('${MOTIV(n)}')"></div>`).join('')}
-    ${v ? unten.map((n, i) => `<div class="tile" style="left:${i * tw}px;top:${f.h - th}px;width:${tw}px;height:${th}px;background-image:url('${MOTIV(n)}')"></div>`).join('') : ''}
     <div class="panel"></div>
-    <div class="card"><div class="tx"><b>Kästen für ganz Europa.<br>Gefertigt von dir.</b><span class="arial">Langlebige Mehrweg-Getränkekästen – mit Qualitätsanspruch seit fast 60 Jahren.</span></div><img src="${url(BILD.logoFarbeEng)}" alt=""></div>
+    <div class="card"><b>Kästen für ganz Europa.<br>Gefertigt von dir.</b><img src="${url(BILD.logoFarbeEng)}" alt=""></div>
     <div class="kick">Wir suchen dich als</div>
     <div class="titel">${TITEL_GROSS}</div>
-    <div class="bens">${BEN4.map(([k, t]) => `<div><i>${ic(k, 2.1)}</i>${t}</div>`).join('')}</div>
+    <div class="drei"><span>${HAKEN}30 Tage Urlaub</span><span>${HAKEN}Sicherer Job</span><span>${HAKEN}VWL &amp; bAV</span></div>
     <div class="cta">In 60 Sekunden bewerben ${PFEIL}</div>
     <div class="unter arial">Ohne Lebenslauf · Ohne Anschreiben</div>`;
   },
