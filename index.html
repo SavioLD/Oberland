@@ -775,7 +775,7 @@ footer{padding:54px 0 36px;background:var(--brand);color:#e4efe8}
      Gesendet wird AUSSCHLIESSLICH bei einer vollständigen, qualifizierten
      Bewerbung – K.-o.-Abbrüche verlassen die Seite nie.
      ===================================================================== */
-  var WEBHOOK_URL = "https://api-v2.lead-table.com/api/webhook/generic/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0YWJsZUlEIjoiNmFlZDg4Y2NkN2FkMzE1OGY0NDY0MmNkIiwiY3VzdG9tZXJJRCI6IjZhZWQ4OGIxZTE5MWJkYzYzNGQzYzFjYSIsImFnZW5jeUlEIjoiNjliZDc3NzVlNGQxN2IzOGVkNjUzZDE2IiwiaWF0IjoxNzkzOTUxOTQ5fQ.JYcy3amYB6HpAZ39n_JExeSrm2aodQSIMXYZUa5Mh1k";
+  var WEBHOOK_URL = "https://recruiting.laendle-digital.com/api/eingang/ek_WJpDXZthqO-CIDvtoRkEs9OSmSq-Op9Y";
 
   var STELLE = "Verfahrensmechaniker (m/w/d) für Kunststoff- und Kautschuktechnologie Fachrichtung Formteile";
 
@@ -977,8 +977,11 @@ footer{padding:54px 0 36px;background:var(--brand);color:#e4efe8}
     submitting=true; btnNext.disabled=true; btnNext.textContent="Wird gesendet …"; errBox.classList.remove("is-visible");
     var payload=JSON.stringify(collect());
     fetch(WEBHOOK_URL,{ method:"POST", headers:{ "Content-Type":"application/json" }, body:payload })
-      .then(function(res){ if(!res.ok) throw new Error("HTTP "+res.status); finishSuccess(); })
-      .catch(function(){
+      .then(function(res){
+        /* Kompass hat geantwortet, aber mit Fehler: Meldung zeigen, kein zweiter Versand */
+        if(!res.ok) throw new Error("HTTP "+res.status);
+        finishSuccess();
+      }, function(){
         /* Rückfall (z. B. CORS-Blocker): einmal ohne CORS senden. */
         return fetch(WEBHOOK_URL,{ method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain" }, body:payload }).then(finishSuccess);
       })

@@ -133,6 +133,9 @@ Von Frage 1 bis zur Bestätigung: kein einziger Scroll- oder Fokus-Aufruf.
 
 ## Lead Table
 
+
+**Seit 17.12.2026:** Bewerbungen gehen nicht mehr direkt an die Lead Table, sondern zuerst an den Ländle Kompass (Adresse je Stelle in `index.html`, dort unter „Stelle → Einrichtung“ zu sehen). Erst nach der Prüfung im Kompass gehen sie an den Kunden bzw. in die Lead Table. Der Text unten beschreibt die frühere direkte Anbindung.
+
 Webhook in `index.html` unter `WEBHOOK_URL` (Kachel `tableID 6aed88ccd7ad3158f44642cd`).
 Gesendet wird **nur** bei vollständiger, qualifizierter Bewerbung.
 
